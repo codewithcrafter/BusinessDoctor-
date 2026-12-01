@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>SOCIAL MEDIA OPTIMIZATION &bull; DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          SMO Company in Delhi <br><span class="text-brand">That Turns Social Reach into Qualified Leads</span>
+          SMO Company in Delhi <span class="text-brand">That Turns Social Reach into Qualified Leads</span>
         </h1>
         <p class="srv-hero-desc">
           We optimize your profiles, content and community so the right customers find you, trust you and enquire. BusinessDoctor is a Delhi-based SMO company built around measurable engagement, not vanity followers.
@@ -60,9 +60,9 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.smo :: organic-growth-funnel</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
               <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// ORGANIC SOCIAL REACH &amp; PROFILE ENGAGEMENT</text>
-              <path d="M 65 175 L 145 135 L 235 155 L 325 105 L 415 125 L 520 70" stroke="#34D399" stroke-width="3" fill="none"/>
-              <circle cx="520" cy="70" r="5" fill="#34D399"/>
-              <text x="430" y="60" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold">3x Reach Lift</text>
+              <path d="M 65 182 L 145 152 L 235 166 L 325 128 L 415 140 L 520 112" stroke="#34D399" stroke-width="3" fill="none"/>
+              <circle cx="520" cy="112" r="5" fill="#34D399"/>
+              <text x="536" y="96" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="end">3x Reach Lift</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
               <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// PROFILE OPTIMIZATION</text>
               <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">92%</text>
@@ -72,7 +72,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="330" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// ENGAGEMENT RATE</text>
               <text x="330" y="305" fill="#06B5F9" font-family="sans-serif" font-size="28" font-weight="900">+40%</text>
               <text x="330" y="330" fill="#B8C7D9" font-family="sans-serif" font-size="12">Engagement Rate Lift</text>
-              <text x="330" y="365" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="600">Organic Enquiries &bull; 100% Ownership</text>
+              <text x="330" y="365" fill="#34D399" font-family="sans-serif" font-size="12" font-weight="600">Organic Enquiries &bull; 100% Ownership</text>
             </svg>
           </div>
         </div>
@@ -788,10 +788,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Book Your Free SMO Audit</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <p style="color: var(--color-accent); font-size: 0.88rem; margin-bottom: 1.5rem; font-weight: 500;">

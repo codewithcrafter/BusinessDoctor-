@@ -35,12 +35,6 @@ $knownFiles = [
         'endpoint' => '/contact.md',
         'can_reset' => true,
     ],
-    'md/audit.md' => [
-        'category' => 'Institutional',
-        'title' => 'Digital Architecture Diagnostic Audit',
-        'endpoint' => '/audit.md',
-        'can_reset' => true,
-    ],
     'md/insights.md' => [
         'category' => 'Institutional',
         'title' => 'Engineering Perspectives & Blog Hub',
@@ -58,10 +52,11 @@ $knownFiles = [
 // Add 10 Active Services
 $services = SeoSyncEngine::getActiveServices();
 foreach ($services as $slug => $s) {
-    $knownFiles['md/services/' . $slug . '.md'] = [
+    $canonicalSlug = SeoSyncEngine::getCanonicalServiceSlug($slug);
+    $knownFiles['md/services/' . $canonicalSlug . '.md'] = [
         'category' => 'Practice Disciplines',
         'title' => ($s['number'] ?? '') . ' ' . ($s['name'] ?? $slug),
-        'endpoint' => '/service/' . $slug . '.md',
+        'endpoint' => '/' . $canonicalSlug . '.md',
         'service_slug' => $slug,
         'can_reset' => true,
     ];
@@ -179,8 +174,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('contact');
         } elseif ($selectedFile === 'md/services.md') {
             $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('services');
-        } elseif ($selectedFile === 'md/audit.md') {
-            $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('audit');
         } elseif ($selectedFile === 'md/insights.md') {
             $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('insights');
         } elseif ($selectedFile === 'md/case-studies.md') {

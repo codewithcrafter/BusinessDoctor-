@@ -162,8 +162,8 @@ require_once __DIR__ . '/includes/header.php';
               <polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
-          <a href="<?= appUrl('audit') ?>" class="btn btn-secondary btn-lg">
-            <span>Request Free Technical Audit</span>
+          <a href="<?= appUrl('case-studies') ?>" class="btn btn-secondary btn-lg">
+            <span>View Client Case Studies</span>
           </a>
         </div>
       </div>

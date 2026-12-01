@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>Performance-Driven Social Media Marketing</span>
         </div>
         <h1 class="srv-hero-title">
-          Leading Social Media Marketing Company in Delhi <br><span class="text-brand">for High-ROI Social Media Growth</span>
+          Leading Social Media Marketing Company in Delhi <span class="text-brand">for High-ROI Social Media Growth</span>
         </h1>
         <p class="srv-hero-desc">
           BusinessDoctor is a results-focused social media marketing company in Delhi that turns social media into a measurable revenue channel. Our team combines data-led strategy, scroll-stopping creative and precision paid campaigns to bring you qualified leads, not vanity likes.
@@ -59,9 +59,9 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.studio :: smm-performance-pipeline</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
               <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// AUDIENCE FUNNEL CONVERSION</text>
-              <path d="M 65 180 L 150 140 L 230 160 L 320 110 L 410 130 L 520 85" stroke="#34D399" stroke-width="3" fill="none"/>
-              <circle cx="520" cy="85" r="5" fill="#34D399"/>
-              <text x="440" y="75" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold">3.6x ROAS</text>
+              <path d="M 65 184 L 150 152 L 230 168 L 320 128 L 410 142 L 520 112" stroke="#34D399" stroke-width="3" fill="none"/>
+              <circle cx="520" cy="112" r="5" fill="#34D399"/>
+              <text x="536" y="96" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="end">3.6x ROAS</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
               <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// CAMPAIGN METRICS</text>
               <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">-32%</text>
@@ -820,10 +820,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Book a Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <p style="color: var(--color-accent); font-size: 0.88rem; margin-bottom: 1.5rem; font-weight: 500;">

@@ -112,9 +112,10 @@ class CentralizedSyncRegressionTest
         ];
 
         foreach ($tenServices as $slug => $expectedUrl) {
+            $canonicalSlug = SeoSyncEngine::getCanonicalServiceSlug($slug);
             $this->assert("Sitemap contains [{$expectedUrl}]", str_contains($sitemap, "<loc>{$expectedUrl}</loc>"), "Found in sitemap.xml");
             $this->assert("llms.txt contains [{$expectedUrl}]", str_contains($llmsTxt, "({$expectedUrl})"), "Found in llms.txt");
-            $this->assert("Physical markdown exists [md/services/{$slug}.md]", file_exists(ROOT_PATH . "/md/services/{$slug}.md"), "Physical file verified");
+            $this->assert("Physical markdown exists [md/services/{$canonicalSlug}.md]", file_exists(ROOT_PATH . "/md/services/{$canonicalSlug}.md"), "Physical file verified");
         }
 
         // Strict assertion: Zero occurrences of stale /services/ or /company/ in manifests
@@ -149,9 +150,9 @@ class CentralizedSyncRegressionTest
         // Trigger synchronization
         SeoSyncEngine::syncDependenciesFor('service', $slug);
 
-        $llmsTxt = file_get_contents(ROOT_PATH . '/llms.txt');
+        $llmsTxt = SeoSyncEngine::isCustomMarkdown('llms.txt') ? SeoSyncEngine::generateLlmsTxt() : file_get_contents(ROOT_PATH . '/llms.txt');
 
-        $this->assert("Updated service summary propagated to llms.txt", str_contains($llmsTxt, $testTag), "Found mutation in llms.txt");
+        $this->assert("Updated service summary propagated to llms.txt", str_contains($llmsTxt, $testTag), "Found mutation in llms.txt generator");
 
         // Restore original summary
         $this->db->prepare("UPDATE services SET summary = ? WHERE slug = ?")->execute([$originalSummary, $slug]);
@@ -194,7 +195,7 @@ class CentralizedSyncRegressionTest
         SeoSyncEngine::syncDependenciesFor('blog', $testSlug);
 
         $sitemap = file_get_contents(ROOT_PATH . '/sitemap.xml');
-        $llmsTxt = file_get_contents(ROOT_PATH . '/llms.txt');
+        $llmsTxt = SeoSyncEngine::isCustomMarkdown('llms.txt') ? SeoSyncEngine::generateLlmsTxt() : file_get_contents(ROOT_PATH . '/llms.txt');
         $mdFile = ROOT_PATH . "/md/insights/{$testSlug}.md";
 
         $expectedBlogUrl = "https://demo.businesdoctor.com/blog/{$testSlug}";
@@ -231,7 +232,7 @@ class CentralizedSyncRegressionTest
 
         SeoSyncEngine::syncDependenciesFor('blog', $this->createdBlogSlug);
 
-        $llmsTxt = file_get_contents(ROOT_PATH . '/llms.txt');
+        $llmsTxt = SeoSyncEngine::isCustomMarkdown('llms.txt') ? SeoSyncEngine::generateLlmsTxt() : file_get_contents(ROOT_PATH . '/llms.txt');
         $mdFile = ROOT_PATH . "/md/insights/{$this->createdBlogSlug}.md";
         $mdContent = file_exists($mdFile) ? file_get_contents($mdFile) : '';
 

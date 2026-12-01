@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>Creative Design and Branding Agency</span>
         </div>
         <h1 class="srv-hero-title">
-          Graphic Design Company in Delhi <br><span class="text-brand">That Turns Visuals Into Customers</span>
+          Graphic Design Company in Delhi <span class="text-brand">That Turns Visuals Into Customers</span>
         </h1>
         <p class="srv-hero-desc">
           BusinessDoctor is a graphic design company in Delhi for businesses that want more than a nice-looking logo. We build brand identities, packaging, print material and social media creatives that earn trust at first glance and push buyers towards one action: contacting you.
@@ -59,21 +59,23 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <circle cx="28" cy="20" r="5" fill="#F87171"/><circle cx="46" cy="20" r="5" fill="#FBBF24"/><circle cx="64" cy="20" r="5" fill="#34D399"/>
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.design :: brand-identity-system</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
-              <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// VECTOR ACCURACY &amp; BRAND GUIDELINES</text>
-              <circle cx="160" cy="140" r="45" stroke="#34D399" stroke-width="2"/>
-              <polygon points="260,105 300,175 220,175" stroke="#06B5F9" stroke-width="2" fill="none"/>
-              <rect x="330" y="110" width="60" height="60" stroke="#FBBF24" stroke-width="2" fill="none"/>
-              <text x="420" y="145" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="600">100% Custom Vector Art</text>
+              <text x="64" y="94" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// VECTOR ACCURACY &amp; BRAND GUIDELINES</text>
+              <circle cx="100" cy="154" r="26" stroke="#34D399" stroke-width="2" fill="none"/>
+              <polygon points="174,128 202,180 146,180" stroke="#06B5F9" stroke-width="2" fill="none"/>
+              <rect x="224" y="128" width="52" height="52" rx="4" stroke="#FBBF24" stroke-width="2" fill="none"/>
+              <rect x="304" y="114" width="234" height="78" rx="8" fill="#0A2038" stroke="#06B5F9" stroke-opacity="0.28"/>
+              <text x="322" y="146" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">100% Custom Vector Art</text>
+              <text x="322" y="168" fill="#B8C7D9" font-family="sans-serif" font-size="11.5">Infinite Scale &bull; Print &amp; Web</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
-              <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// DELIVERY TIMELINE</text>
-              <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">5-7 Days</text>
-              <text x="60" y="330" fill="#B8C7D9" font-family="sans-serif" font-size="12">Logo Concepts &amp; Reasoning</text>
-              <text x="60" y="365" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="600">Print &amp; Web Ready Formats</text>
+              <text x="60" y="268" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// DELIVERY TIMELINE</text>
+              <text x="60" y="310" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">5-7 Days</text>
+              <text x="60" y="338" fill="#B8C7D9" font-family="sans-serif" font-size="12">Logo Concepts &amp; Reasoning</text>
+              <text x="60" y="372" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="600">Print &amp; Web Ready Formats</text>
               <rect x="310" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
-              <text x="330" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// ASSET EXPORTS</text>
-              <text x="330" y="305" fill="#06B5F9" font-family="sans-serif" font-size="28" font-weight="900">AI &bull; PSD</text>
-              <text x="330" y="330" fill="#B8C7D9" font-family="sans-serif" font-size="12">PDF &bull; PNG &bull; SVG &bull; EPS</text>
-              <text x="330" y="365" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="600">Complete Source Files Handover</text>
+              <text x="330" y="268" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// ASSET EXPORTS</text>
+              <text x="330" y="310" fill="#06B5F9" font-family="sans-serif" font-size="28" font-weight="900">AI &bull; PSD</text>
+              <text x="330" y="338" fill="#B8C7D9" font-family="sans-serif" font-size="12">PDF &bull; PNG &bull; SVG &bull; EPS</text>
+              <text x="330" y="372" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="600">Complete Source Files Handover</text>
             </svg>
           </div>
         </div>
@@ -801,10 +803,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Book Your Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Free Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

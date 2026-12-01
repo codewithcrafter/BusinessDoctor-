@@ -29,9 +29,6 @@ if ($cleanPath === '/about.php') {
 if ($cleanPath === '/contact.php') {
     $cleanPath = '/contact';
 }
-if ($cleanPath === '/audit.php' || $cleanPath === '/diagnostic.php') {
-    $cleanPath = '/audit';
-}
 if ($cleanPath === '/case-studies.php') {
     $cleanPath = '/case-studies';
 }

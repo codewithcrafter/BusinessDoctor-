@@ -187,7 +187,50 @@ require_once __DIR__ . '/includes/header.php';
     box-sizing: border-box;
   }
 
+  /* Scoped Blog Hero Alignment */
+  .blog-hero {
+    padding-top: 5rem;
+    padding-bottom: 3.5rem;
+  }
+  .blog-hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .blog-hero-title {
+    font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+    margin: 1rem 0 1.25rem;
+    text-wrap: balance;
+  }
+  .blog-hero-desc {
+    max-width: 68ch;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+  .blog-hero-filters {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
   @media (max-width: 768px) {
+    .blog-hero {
+      padding-top: 3.5rem;
+      padding-bottom: 2.5rem;
+    }
+    .blog-hero-inner {
+      text-align: center;
+      align-items: center;
+    }
+    .blog-hero-filters {
+      gap: 0.55rem;
+    }
     .blog-card-body {
       padding: 1.5rem 1.25rem;
     }
@@ -202,29 +245,31 @@ require_once __DIR__ . '/includes/header.php';
 </style>
 
 <!-- Header Hero -->
-<section class="section hero-enterprise" style="padding-top: 5rem; padding-bottom: 3.5rem;">
-  <div class="container text-center" style="max-width: 900px; margin: 0 auto;">
-    <div class="eyebrow-badge">
-      <span class="pill-dot"></span>
-      <span>ENGINEERING PERSPECTIVES &amp; BLOG</span>
-    </div>
-    <h1 class="hero-headline-oversized" style="font-size: clamp(2.3rem, 4.5vw, 3.8rem); margin-top: 1rem; margin-bottom: 1.25rem;">
-      Technical Blog. <br><span style="color: #06B5F9;">Strategic Frameworks.</span>
-    </h1>
-    <p class="hero-lead-text" style="max-width: 780px; margin: 0 auto 2rem;">
-      Practical engineering blueprints, Core Web Vitals breakdowns, and conversion optimization strategies from our senior architects and digital strategists.
-    </p>
+<section class="section hero-enterprise blog-hero">
+  <div class="container">
+    <div class="blog-hero-inner">
+      <div class="eyebrow-badge">
+        <span class="pill-dot"></span>
+        <span>ENGINEERING PERSPECTIVES &amp; BLOG</span>
+      </div>
+      <h1 class="hero-headline-oversized blog-hero-title">
+        Technical Blog. <br><span style="color: #06B5F9;">Strategic Frameworks.</span>
+      </h1>
+      <p class="hero-lead-text blog-hero-desc">
+        Practical engineering blueprints, Core Web Vitals breakdowns, and conversion optimization strategies from our senior architects and digital strategists.
+      </p>
 
-    <!-- Category Filters & Search -->
-    <div style="display: flex; gap: 0.75rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 2rem;">
-      <?php foreach ($categories as $catLabel => $catVal): 
-        $isActive = ($selectedCategory === $catVal);
-        $url = empty($catVal) ? getBlogListingUrl() : getBlogListingUrl() . '?category=' . urlencode($catVal);
-      ?>
-        <a href="<?= $url ?>" class="btn <?= $isActive ? 'btn-primary' : 'btn-secondary' ?> btn-sm" style="font-size: 0.82rem;">
-          <?= htmlspecialchars($catLabel) ?>
-        </a>
-      <?php endforeach; ?>
+      <!-- Category Filters & Search -->
+      <div class="blog-hero-filters">
+        <?php foreach ($categories as $catLabel => $catVal): 
+          $isActive = ($selectedCategory === $catVal);
+          $url = empty($catVal) ? getBlogListingUrl() : getBlogListingUrl() . '?category=' . urlencode($catVal);
+        ?>
+          <a href="<?= $url ?>" class="btn <?= $isActive ? 'btn-primary' : 'btn-secondary' ?> btn-sm" style="font-size: 0.82rem;">
+            <?= htmlspecialchars($catLabel) ?>
+          </a>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>

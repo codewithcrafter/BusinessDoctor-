@@ -288,8 +288,9 @@ body {
 
 .srv-hero {
   position: relative;
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  overflow-x: clip;
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
   background-color: var(--srv-dark-canvas);
   background-image:
     radial-gradient(circle at 15% 25%, rgba(6, 181, 249, 0.12) 0%, transparent 50%),
@@ -302,13 +303,15 @@ body {
 
 .srv-hero-title {
   font-family: var(--font-display, sans-serif);
-  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  font-size: clamp(1.75rem, 2.55vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--srv-text-primary);
   margin-top: 0.85rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.15rem;
+  max-width: 28ch;
+  text-wrap: balance;
 }
 
 .srv-hero-title mark,
@@ -322,11 +325,11 @@ body {
 }
 
 .srv-hero-desc {
-  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-  line-height: 1.7;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.68;
   color: var(--srv-text-secondary);
-  margin-bottom: 2.25rem;
-  max-width: 620px;
+  margin-bottom: 1.85rem;
+  max-width: 58ch;
 }
 
 .srv-hero-actions {
@@ -1434,11 +1437,11 @@ body {
 
 @media (max-width: 576px) {
   .srv-hero-title {
-    font-size: 2.1rem;
+    font-size: clamp(1.75rem, 6.2vw, 2.05rem);
     line-height: 1.2;
   }
   .srv-hero-desc {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
   .srv-hero-stats {
     grid-template-columns: 1fr 1fr;
@@ -2947,7 +2950,16 @@ body {
    ============================================================ */
 
 /* Centred, balanced responsive container for side-by-side sections */
-.srv-hero .srv-container,
+.srv-hero .srv-container {
+  max-width: 1320px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(1.25rem, 3.5vw, 2.5rem) !important;
+  padding-right: clamp(1.25rem, 3.5vw, 2.5rem) !important;
+  box-sizing: border-box !important;
+}
+
 #introduction .srv-container {
   max-width: 1440px !important;
   width: 100% !important;
@@ -2958,8 +2970,27 @@ body {
   box-sizing: border-box !important;
 }
 
-/* Balanced 2-column flex row with proper spacing and vertical alignment */
-.srv-hero .srv-row,
+/* Balanced two-column grid for Service Hero (no negative margin hacks) */
+.srv-hero .srv-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  gap: clamp(2rem, 4vw, 3.75rem) !important;
+  align-items: center !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.srv-hero .srv-row > [class*="srv-col-"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  min-width: 0 !important;
+  margin-top: 0 !important;
+  box-sizing: border-box !important;
+}
+
 #introduction .srv-row {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -2968,7 +2999,6 @@ body {
   margin-right: -1.5rem !important;
 }
 
-.srv-hero .srv-row > [class*="srv-col-"],
 #introduction .srv-row > [class*="srv-col-"] {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
@@ -2976,22 +3006,10 @@ body {
   box-sizing: border-box !important;
 }
 
-/* On large screens (>= 992px): Balanced 50% / 50% columns with visual aligned to hero content */
+/* On large screens (>= 992px): aligned columns */
 @media (min-width: 992px) {
-  .srv-hero .srv-row,
   #introduction .srv-row {
     align-items: flex-start !important;
-  }
-
-  .srv-hero .srv-row > .srv-col-lg-7,
-  .srv-hero .srv-row > .srv-col-lg-6 {
-    flex: 0 0 50% !important;
-    max-width: 50% !important;
-  }
-
-  .srv-hero .srv-row > .srv-col-lg-5 {
-    flex: 0 0 50% !important;
-    max-width: 50% !important;
   }
 
   #introduction .srv-row > .srv-col-lg-6 {
@@ -3000,32 +3018,42 @@ body {
   }
 
   .srv-hero-visual {
-    margin-top: 0.35rem !important;
+    margin-top: 0 !important;
     padding-top: 0 !important;
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 992px) {
+  .srv-hero .srv-row {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    gap: 2rem !important;
   }
 }
 
 /* On screens < 992px: stack columns cleanly with consistent spacing */
 @media (max-width: 991px) {
-  .srv-hero .srv-row,
+  .srv-hero .srv-row {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+  }
+
   #introduction .srv-row {
     align-items: stretch !important;
   }
 
-  .srv-hero .srv-row > [class*="srv-col-"],
   #introduction .srv-row > [class*="srv-col-"] {
     flex: 0 0 100% !important;
     max-width: 100% !important;
   }
 
-  .srv-hero .srv-row > [class*="srv-col-"]:nth-child(2),
   #introduction .srv-row > [class*="srv-col-"]:nth-child(2) {
     margin-top: 2.25rem !important;
   }
 
   .srv-hero-visual {
-    margin-top: 0 !important;
+    margin: 0 auto !important;
     padding-top: 0 !important;
+    max-width: 600px !important;
   }
 }
 
@@ -3036,7 +3064,9 @@ body {
   align-items: center !important;
   justify-content: center !important;
   width: 100% !important;
-  max-width: 100% !important;
+  max-width: 580px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   box-sizing: border-box !important;
   overflow: visible !important;
 }

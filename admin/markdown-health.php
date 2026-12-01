@@ -65,15 +65,6 @@ $pagesInventory = [
     ],
     [
         'section' => 'Institutional',
-        'title' => 'Digital Architecture Audit',
-        'web_url' => '/audit',
-        'clean_md' => '/audit.md',
-        'repo_file' => 'md/audit.md',
-        'source' => 'filesystem: audit.php',
-        'deps' => 'sitemap.xml, llms.txt',
-    ],
-    [
-        'section' => 'Institutional',
         'title' => 'Technical Perspectives & Blog Hub',
         'web_url' => '/blog',
         'clean_md' => '/blog.md',
@@ -95,6 +86,7 @@ $pagesInventory = [
 // Add 10 Active Services
 $services = SeoSyncEngine::getActiveServices();
 foreach ($services as $slug => $s) {
+    $canonicalSlug = SeoSyncEngine::getCanonicalServiceSlug($slug);
     $srvUrl = parse_url(getServiceUrl($slug), PHP_URL_PATH);
     $srvMd = parse_url(getMarkdownUrl(getServiceUrl($slug)), PHP_URL_PATH);
     $pagesInventory[] = [
@@ -102,7 +94,7 @@ foreach ($services as $slug => $s) {
         'title' => ($s['number'] ?? '') . ' ' . ($s['name'] ?? $slug),
         'web_url' => $srvUrl,
         'clean_md' => $srvMd,
-        'repo_file' => 'md/services/' . $slug . '.md',
+        'repo_file' => 'md/services/' . $canonicalSlug . '.md',
         'source' => 'services table (id: ' . ($s['id'] ?? $slug) . ')',
         'deps' => 'sitemap.xml, llms.txt, Schema',
     ];
@@ -191,8 +183,8 @@ foreach ($pagesInventory as $item) {
         $contentHash = substr(hash('sha256', $content), 0, 10);
         $lastMod = date('M d, H:i', filemtime($filePath));
 
-        // Stale URL detector: flags legacy .php links or obsolete -company-in-delhi slugs
-        if (preg_match('#[a-zA-Z0-9_-]+-company-in-delhi|/(?:about|contact|audit|case-studies|case-study-detail)\.php#', $content)) {
+        // Stale URL detector: flags legacy .php links or obsolete /services/{slug} & /company/{slug} routes
+        if (preg_match('#(?<!/md)/services/[a-zA-Z0-9_-]+(?!\.md)|(?<!/md)/company/[a-zA-Z0-9_-]+(?!\.md)|/(?:about|contact|audit|case-studies|case-study-detail|services|service-detail|insights|insight-detail)\.php#', $content)) {
             $hasStaleUrl = true;
         }
     }
@@ -252,7 +244,7 @@ foreach ($pagesInventory as $item) {
       <?= count($pagesInventory) ?> Pages
     </div>
     <div style="font-size: 0.8rem; color: var(--adm-text-muted); margin-top: 0.2rem;">
-      7 Static + <?= count($services) ?> Services + <?= count($cases) ?> Cases + <?= count($blogs) ?> Blogs
+      6 Static + <?= count($services) ?> Services + <?= count($cases) ?> Cases + <?= count($blogs) ?> Blogs
     </div>
   </div>
 

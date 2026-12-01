@@ -252,215 +252,6 @@ require_once __DIR__ . '/includes/header.php';
     box-shadow: 0 4px 12px rgba(6, 181, 249, 0.25);
   }
 
-  /* 2-Column Grid Layout */
-  .blog-detail-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 350px;
-    gap: 3rem;
-    align-items: start;
-    width: 100%;
-  }
-
-  .blog-main-content {
-    min-width: 0;
-  }
-
-  .blog-sidebar-column {
-    min-width: 0;
-  }
-
-  .blog-sidebar-sticky {
-    position: sticky;
-    top: 96px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    z-index: 20;
-  }
-
-  /* Sidebar Consultation Form Card */
-  .blog-sidebar-form-card {
-    background: linear-gradient(145deg, #07192f 0%, #0c233f 100%);
-    border: 1px solid rgba(6, 181, 249, 0.3);
-    border-radius: 14px;
-    padding: 1.6rem 1.4rem;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    position: relative;
-    overflow: hidden;
-  }
-  .blog-sidebar-form-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #06B5F9, #38BDF8, #0099DB);
-  }
-
-  .sidebar-form-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono, monospace);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #06B5F9;
-    background: rgba(6, 181, 249, 0.1);
-    border: 1px solid rgba(6, 181, 249, 0.25);
-    padding: 0.2rem 0.55rem;
-    border-radius: 4px;
-    margin-bottom: 0.75rem;
-  }
-  .sidebar-form-badge .badge-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #06B5F9;
-    box-shadow: 0 0 6px #06B5F9;
-  }
-
-  .sidebar-form-title {
-    font-family: var(--font-display, sans-serif);
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    margin: 0 0 0.35rem 0;
-    line-height: 1.3;
-  }
-
-  .sidebar-form-desc {
-    font-size: 0.84rem;
-    color: #94A3B8;
-    line-height: 1.5;
-    margin: 0 0 1.15rem 0;
-  }
-
-  .sidebar-form-group {
-    margin-bottom: 0.85rem;
-  }
-
-  .sidebar-form-input {
-    width: 100%;
-    box-sizing: border-box;
-    background: #040e1d;
-    border: 1px solid rgba(6, 181, 249, 0.25);
-    border-radius: 8px;
-    padding: 0.65rem 0.85rem;
-    color: #FFFFFF;
-    font-size: 0.86rem;
-    font-family: inherit;
-    transition: all 0.2s ease;
-  }
-  .sidebar-form-input:focus {
-    outline: none;
-    border-color: #06B5F9;
-    box-shadow: 0 0 0 3px rgba(6, 181, 249, 0.18);
-    background: #06152a;
-  }
-  .sidebar-form-input::placeholder {
-    color: #64748B;
-    font-size: 0.82rem;
-  }
-  .sidebar-form-select {
-    cursor: pointer;
-  }
-  .sidebar-form-select option {
-    background: #07172C;
-    color: #FFFFFF;
-  }
-
-  .sidebar-form-btn {
-    width: 100%;
-    background: linear-gradient(135deg, #06B5F9 0%, #0099DB 100%);
-    border: none;
-    border-radius: 8px;
-    color: #040D1A;
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 0.75rem 1rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 15px rgba(6, 181, 249, 0.3);
-    margin-top: 0.35rem;
-  }
-  .sidebar-form-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(6, 181, 249, 0.5);
-    color: #000000;
-  }
-  .sidebar-form-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .sidebar-form-msg {
-    margin-top: 0.75rem;
-    padding: 0.6rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    line-height: 1.4;
-  }
-  .sidebar-form-msg.success {
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #34D399;
-  }
-  .sidebar-form-msg.error {
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #F87171;
-  }
-
-  .sidebar-privacy-note {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    font-size: 0.72rem;
-    color: #64748B;
-    margin-top: 0.75rem;
-  }
-
-  /* Scoped Sidebar TOC Styling */
-  .blog-sidebar-column .page-toc-card {
-    margin-bottom: 0 !important;
-    padding: 1.35rem 1.4rem !important;
-    background: linear-gradient(145deg, #07192f 0%, #0a223d 100%) !important;
-    border: 1px solid rgba(6, 181, 249, 0.25) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
-    max-height: calc(100vh - 440px);
-    overflow-y: auto;
-  }
-  .blog-sidebar-column .page-toc-card::-webkit-scrollbar {
-    width: 4px;
-  }
-  .blog-sidebar-column .page-toc-card::-webkit-scrollbar-thumb {
-    background: rgba(6, 181, 249, 0.35);
-    border-radius: 3px;
-  }
-  .blog-sidebar-column .toc-title {
-    font-size: 0.78rem !important;
-    color: #FFFFFF !important;
-  }
-  .blog-sidebar-column .toc-link {
-    font-size: 0.86rem !important;
-    padding: 0.35rem 0.6rem !important;
-    line-height: 1.4 !important;
-  }
-  .blog-sidebar-column .toc-sublink {
-    font-size: 0.8rem !important;
-    padding: 0.25rem 0.5rem !important;
-  }
-
   /* Featured Cover Figure */
   .article-cover-figure {
     margin: 0 0 3rem 0;
@@ -708,23 +499,7 @@ require_once __DIR__ . '/includes/header.php';
   }
 
   /* Breakpoint adjustments */
-  @media (max-width: 1024px) {
-    .blog-detail-grid {
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 2rem;
-    }
-  }
   @media (max-width: 860px) {
-    .blog-detail-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .blog-sidebar-sticky {
-      position: static;
-    }
-    .blog-sidebar-column .page-toc-card {
-      max-height: none;
-    }
     .article-hero {
       padding-top: 3.5rem;
       padding-bottom: 2.5rem;
@@ -873,71 +648,11 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </article>
 
-      <!-- Sidebar Column (Right): Form Above TOC -->
-      <aside class="blog-sidebar-column">
-        <div class="blog-sidebar-sticky">
-          
-          <!-- Small Consultation Form Card (Above TOC) -->
-          <div class="blog-sidebar-form-card">
-            <div class="sidebar-form-badge">
-              <span class="badge-dot"></span>
-              <span>FREE STRATEGY CALL</span>
-            </div>
-            <h3 class="sidebar-form-title">Talk to an Architect</h3>
-            <p class="sidebar-form-desc">Get actionable advice on your digital performance and tech stack within 24 hours.</p>
-
-            <form id="blogSidebarForm" method="POST" action="<?= appUrl('api/lead-popup-submit.php') ?>">
-              <input type="hidden" name="csrf_token" value="<?= getCsrfToken() ?>">
-              <input type="hidden" name="source" value="blog_detail_sidebar">
-              <input type="hidden" name="source_url" value="<?= e($canonicalUrl) ?>">
-              
-              <!-- Anti-Spam Honeypots -->
-              <div style="display:none;" aria-hidden="true">
-                <input type="text" name="bdr_website_hp" tabindex="-1" autocomplete="off">
-                <input type="text" name="bdr_company_hp" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="sidebar-form-group">
-                <input type="text" name="full_name" class="sidebar-form-input" placeholder="Your Full Name *" required>
-              </div>
-
-              <div class="sidebar-form-group">
-                <input type="tel" name="phone" class="sidebar-form-input" placeholder="Phone Number (e.g. 9876543210) *" required>
-              </div>
-
-              <div class="sidebar-form-group">
-                <input type="email" name="email" class="sidebar-form-input" placeholder="Work Email *" required>
-              </div>
-
-              <div class="sidebar-form-group">
-                <select name="service_interest" class="sidebar-form-input sidebar-form-select">
-                  <option value="Web Development & Engineering">Web Development</option>
-                  <option value="SEO Services in Delhi">SEO Services in Delhi</option>
-                  <option value="PPC Company in Delhi">PPC Company in Delhi</option>
-                  <option value="UI/UX & Brand Design">UI/UX &amp; Brand Design</option>
-                  <option value="Technical Architecture Audit" selected>Free Technical Audit</option>
-                </select>
-              </div>
-
-              <button type="submit" class="sidebar-form-btn" id="sidebarFormBtn">
-                <span>Request Strategy Call</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
-
-              <div id="sidebarFormMsg" class="sidebar-form-msg" style="display: none;"></div>
-
-              <div class="sidebar-privacy-note">
-                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>100% confidential. No spam ever.</span>
-              </div>
-            </form>
-          </div>
-
-          <!-- Dynamic Table of Contents (Directly below Form Card) -->
-          <nav id="page-toc-card" class="page-toc-card" style="display: none;" aria-label="Table of Contents"></nav>
-
-        </div>
-      </aside>
+      <?php
+        $sidebarSource = 'blog_detail_sidebar';
+        $sidebarSourceUrl = $canonicalUrl;
+        require __DIR__ . '/includes/partials/editorial-sidebar.php';
+      ?>
     </div>
 
     <!-- Related Articles Grid (Related Blogs) -->
@@ -1026,10 +741,7 @@ require_once __DIR__ . '/includes/header.php';
           Connect directly with our senior technology architects to evaluate your existing codebase, audit digital speed, and plan scalable optimizations.
         </p>
         <div class="closing-cta-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="<?= appUrl('audit') ?>" class="btn btn-accent btn-lg" style="box-shadow: 0 4px 20px rgba(6, 181, 249, 0.4);">
-            <span>Request Free Technical Audit</span>
-          </a>
-          <a href="<?= appUrl('contact') ?>" class="btn btn-secondary btn-lg" style="border-color: rgba(255, 255, 255, 0.2);">
+          <a href="<?= appUrl('contact') ?>" class="btn btn-accent btn-lg" style="box-shadow: 0 4px 20px rgba(6, 181, 249, 0.4);">
             <span>Consult Our Practice Leads</span>
           </a>
         </div>
@@ -1083,58 +795,6 @@ require_once __DIR__ . '/includes/header.php';
     if (bottomCopyBtn) {
       bottomCopyBtn.addEventListener('click', function() {
         triggerCopy(window.location.href);
-      });
-    }
-
-    // Sidebar AJAX Form Submission
-    const sidebarForm = document.getElementById('blogSidebarForm');
-    if (sidebarForm) {
-      sidebarForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const btn = document.getElementById('sidebarFormBtn');
-        const msg = document.getElementById('sidebarFormMsg');
-        const originalBtnText = btn.innerHTML;
-
-        btn.disabled = true;
-        btn.innerHTML = '<span>Sending Request...</span>';
-        msg.style.display = 'none';
-
-        const formData = new FormData(sidebarForm);
-
-        fetch(sidebarForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        })
-        .then(function(res) {
-          return res.json().then(function(data) {
-            return { ok: res.ok, status: res.status, data: data };
-          });
-        })
-        .then(function(result) {
-          if (result.ok && result.data.success) {
-            msg.className = 'sidebar-form-msg success';
-            msg.textContent = result.data.message || 'Thank you! Your consultation request has been submitted. We will connect with you shortly.';
-            msg.style.display = 'block';
-            sidebarForm.reset();
-            btn.innerHTML = '<span>Request Sent ✓</span>';
-          } else {
-            msg.className = 'sidebar-form-msg error';
-            msg.textContent = (result.data && result.data.message) ? result.data.message : 'Submission failed. Please check your inputs and try again.';
-            msg.style.display = 'block';
-            btn.disabled = false;
-            btn.innerHTML = originalBtnText;
-          }
-        })
-        .catch(function(err) {
-          msg.className = 'sidebar-form-msg error';
-          msg.textContent = 'Connection error. Please try again or reach out via our contact page.';
-          msg.style.display = 'block';
-          btn.disabled = false;
-          btn.innerHTML = originalBtnText;
-        });
       });
     }
   })();

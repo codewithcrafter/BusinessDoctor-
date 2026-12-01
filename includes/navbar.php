@@ -86,8 +86,6 @@ $practiceAreas = getPracticeAreas();
         </div>
       </div>
 
-      <a href="<?= appUrl('audit') ?>" class="nav-link <?= isActivePage('audit.php', 'diagnostic.php', 'audit') ?>">Digital
-        Audit</a>
       <a href="<?= appUrl('case-studies') ?>" class="nav-link <?= isActivePage('case-studies.php', 'case-studies') ?>">Case
         Studies</a>
       <a href="<?= getBlogListingUrl() ?>"
@@ -197,23 +195,19 @@ $practiceAreas = getPracticeAreas();
         </div>
       </div>
 
-      <!-- 4. Digital Audit -->
-      <a href="<?= appUrl('audit') ?>"
-        class="mobile-nav-link <?= isActivePage('audit.php', 'diagnostic.php', 'audit') ?>">Digital Audit</a>
-
-      <!-- 5. Case Studies -->
+      <!-- 4. Case Studies -->
       <a href="<?= appUrl('case-studies') ?>" class="mobile-nav-link <?= isActivePage('case-studies.php', 'case-studies') ?>">Case
         Studies</a>
 
-      <!-- 6. Blog -->
+      <!-- 5. Blog -->
       <a href="<?= getBlogListingUrl() ?>"
         class="mobile-nav-link <?= isActivePage('insights.php', 'insight-detail.php', 'blog.php', 'blog-detail.php', 'blog', 'insights') ?>">Blog</a>
 
-      <!-- 7. Contact -->
+      <!-- 6. Contact -->
       <a href="<?= appUrl('contact') ?>" class="mobile-nav-link <?= isActivePage('contact.php', 'contact') ?>">Contact</a>
     </nav>
 
-    <!-- 8. Start a Project (Primary CTA) & Secondary Action -->
+    <!-- 7. Start a Project (Primary CTA) -->
     <div class="mobile-drawer-cta">
       <a href="<?= appUrl('contact') ?>" class="btn btn-primary" style="width: 100%;">
         <span>Start a Project</span>
@@ -221,9 +215,6 @@ $practiceAreas = getPracticeAreas();
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
         </svg>
-      </a>
-      <a href="<?= appUrl('audit') ?>" class="btn btn-secondary" style="width: 100%;">
-        <span>Request Free Digital Audit</span>
       </a>
     </div>
   </div>

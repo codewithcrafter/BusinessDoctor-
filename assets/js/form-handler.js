@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     handleFormSubmit(quickCtaForm, 'api/submit-diagnostic.php', (res) => {
       if (res.reference_no) {
         setTimeout(() => {
-          window.location.href = `audit.php?ref=${encodeURIComponent(res.reference_no)}&done=1`;
+          window.location.href = `/contact?ref=${encodeURIComponent(res.reference_no)}&done=1`;
         }, 1200);
       }
     });

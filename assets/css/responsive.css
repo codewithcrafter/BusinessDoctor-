@@ -364,11 +364,17 @@
   }
 
   .stage-watermark {
-    right: 0.5rem !important;
-    top: 0.5rem !important;
-    font-size: 4.5rem !important;
+    right: 1rem !important;
+    top: 1.1rem !important;
+    font-size: 2.65rem !important;
+    line-height: 0.95 !important;
     pointer-events: none !important;
-    opacity: 0.08 !important;
+    opacity: 1 !important;
+  }
+
+  .stage-card-meta,
+  .stage-title-row {
+    padding-right: 3.75rem;
   }
 
   .approach-title {

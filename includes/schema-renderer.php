@@ -40,12 +40,6 @@ function getSupportedSchemaPages(): array
             'recommended_types' => ['Service', 'BreadcrumbList', 'Organization'],
             'is_dynamic' => true
         ],
-        'diagnostic' => [
-            'name' => 'Digital Architecture Audit',
-            'url' => '/audit',
-            'recommended_types' => ['WebPage', 'BreadcrumbList', 'Organization'],
-            'is_dynamic' => false
-        ],
         'case-studies' => [
             'name' => 'Case Studies Listing',
             'url' => '/case-studies',
@@ -105,9 +99,6 @@ function detectCurrentPageKey(): string
         if ($reqPath === '/contact' || $reqPath === '/contact/') {
             return 'contact';
         }
-        if ($reqPath === '/audit' || $reqPath === '/audit/' || $reqPath === '/diagnostic' || $reqPath === '/diagnostic/') {
-            return 'diagnostic';
-        }
         if ($reqPath === '/case-studies' || $reqPath === '/case-studies/') {
             return 'case-studies';
         }
@@ -130,9 +121,6 @@ function detectCurrentPageKey(): string
             return 'services';
         case 'service-detail.php':
             return 'service-detail';
-        case 'diagnostic.php':
-        case 'audit.php':
-            return 'diagnostic';
         case 'case-studies.php':
             return 'case-studies';
         case 'case-study-detail.php':
@@ -612,7 +600,6 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
             '/insights.php' => '/blog',
             '/about.php' => '/about',
             '/contact.php' => '/contact',
-            '/audit.php' => '/audit',
             '/case-studies.php' => '/case-studies',
             'services.php' => 'services',
             'insights.php' => 'blog',
@@ -770,13 +757,6 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
                     'position' => 2,
                     'name' => 'Contact Us',
                     'item' => $baseUrl . '/contact'
-                ];
-            } elseif ($pageKey === 'diagnostic') {
-                $breadcrumbItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => 2,
-                    'name' => 'Digital Architecture Audit',
-                    'item' => $baseUrl . '/audit'
                 ];
             }
 

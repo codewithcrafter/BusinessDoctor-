@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>SEO COMPANY IN DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          SEO Company in Delhi <br><span class="text-brand">- Smarter Strategies, Stronger Results</span>
+          SEO Company in Delhi <span class="text-brand">- Smarter Strategies, Stronger Results</span>
         </h1>
         <p class="srv-hero-desc">
           Boost your online presence and improve the search visibility of your business with a reliable SEO company in Delhi. At Business Doctor, we deliver skilled seo services in Delhi that help your business achieve consistent growth and attract suitable traffic. We build our seo strategy according to your business goals and the specific audience you want to target, and generate organic traffic. At Business Doctor, we offer a complete Seo solution for your business, including technical seo, on page seo, off page seo, local seo service, keyword strategy, and quality link building that help your business grow and build a strong online presence.
@@ -1156,12 +1156,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="9 18 15 12 9 6" />
                 </svg>
               </a>
             </div>

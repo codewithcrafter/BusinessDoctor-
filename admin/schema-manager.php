@@ -141,12 +141,6 @@ $requiredMatrix = [
         'url' => '/seo-services-in-delhi | /{slug}-company-in-delhi',
         'required' => ['Organization', 'BreadcrumbList', 'Review', 'Service'],
         'notes' => ['Review' => 'DRAFT — CONTENT REQUIRED: Pending collection & verification of authentic client reviews']
-    ],
-    'diagnostic' => [
-        'name' => 'Digital Audit',
-        'url' => '/audit',
-        'required' => ['Organization', 'BreadcrumbList'],
-        'notes' => []
     ]
 ];
 

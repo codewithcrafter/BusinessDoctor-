@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>PPC COMPANY IN DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          PPC Company in Delhi for <br><span class="text-brand">High-ROAS Google, Meta and LinkedIn Ad Campaigns</span>
+          PPC Company in Delhi for <span class="text-brand">High-ROAS Google, Meta and LinkedIn Ad Campaigns</span>
         </h1>
         <p class="srv-hero-desc">
           We are a PPC company in Delhi that runs Google, Meta and LinkedIn ads for brands that want leads and sales, not just clicks. Our team is based in Delhi NCR. We set up your campaigns, fix your tracking and send you a clear report every week. Share your ad account and we will do a free audit and send you a quote.
@@ -99,9 +99,9 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.ads :: ppc-performance-engine</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
               <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// CAMPAIGN CONVERSION FUNNEL</text>
-              <path d="M 65 170 L 150 130 L 240 150 L 330 100 L 420 120 L 520 75" stroke="#34D399" stroke-width="3" fill="none"/>
-              <circle cx="520" cy="75" r="5" fill="#34D399"/>
-              <text x="440" y="65" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold">High-ROAS</text>
+              <path d="M 65 182 L 150 150 L 240 165 L 330 125 L 420 140 L 520 112" stroke="#34D399" stroke-width="3" fill="none"/>
+              <circle cx="520" cy="112" r="5" fill="#34D399"/>
+              <text x="536" y="96" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="end">High-ROAS</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
               <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// TRACKING ARCHITECTURE</text>
               <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">Server-Side</text>
@@ -859,10 +859,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Audit &amp; Quote</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Account Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

@@ -1,50 +1,80 @@
-# Client Case Studies & Proven Results
+# Enterprise Case Studies & Verified Client Outcomes
 
-> Measurable outcomes, revenue acceleration, and architectural turnarounds for enterprise clients across FinTech, D2C Apparel, and Multichannel Retail.
+* Original page: https://demo.businesdoctor.com/case-studies
+* Page type: Service information
 
-## Case Studies Index & Digital Resources
-- **Canonical Web URL**: [https://demo.businesdoctor.com/case-studies](https://demo.businesdoctor.com/case-studies)
-- **Clean Markdown URL**: [https://demo.businesdoctor.com/case-studies.md](https://demo.businesdoctor.com/case-studies.md)
-- **Central Markdown URL**: [https://demo.businesdoctor.com/md/case-studies.md](https://demo.businesdoctor.com/md/case-studies.md)
-- **Master Markdown Index**: [https://demo.businesdoctor.com/md](https://demo.businesdoctor.com/md)
-- **Published Case Studies**: 3 documented client turnarounds
+## Summary
 
----
+Examine verified case studies of businesses scaled through custom web development, high-ROI digital marketing, UI/UX design, and marketplace acceleration.
 
-## Documented Enterprise Transformations
+## Content
 
-### Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard
-- **Client**: PayGuard Technologies
-- **Industry**: Enterprise FinTech SaaS | **Discipline**: Web Development & Performance Marketing
-- **Quantifiable Metric Shift**: `$840 CAC / 1.1% Demo Conv` → `$290 CAC / 4.6% Demo Conv` (Qualified Pipeline Growth)
-- **Canonical Web URL**: [https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation)
-- **Clean Markdown URL**: [https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation.md](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation.md)
-- **Central Markdown URL**: [https://demo.businesdoctor.com/md/case-studies/fintech-saas-funnel-resuscitation.md](https://demo.businesdoctor.com/md/case-studies/fintech-saas-funnel-resuscitation.md)
+VERIFIED CLIENT IMPACT
 
-**Project Executive Summary:**
-PayGuard was burning $85,000 monthly across Google Ads and LinkedIn without generating qualified enterprise demos. Their website was slow, messaging was unclear, and 88% of inbound traffic dropped off before completing the demo form.
+# Enterprise Execution. Documented Outcomes.
 
-### Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier
-- **Client**: AURA Atelier
-- **Industry**: Luxury D2C & Apparel | **Discipline**: Web Development & UI/UX Design
-- **Quantifiable Metric Shift**: `4.8s Page Load / 1.4% Conv` → `0.68s Page Load / 3.9% Conv` (Net Conversion Surge)
-- **Canonical Web URL**: [https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul)
-- **Clean Markdown URL**: [https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul.md](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul.md)
-- **Central Markdown URL**: [https://demo.businesdoctor.com/md/case-studies/d2c-apparel-vital-infrastructure-overhaul.md](https://demo.businesdoctor.com/md/case-studies/d2c-apparel-vital-infrastructure-overhaul.md)
+Real-world engineering, performance marketing, and digital operations case studies demonstrating how we eliminate operational bottlenecks and build scalable revenue engines.
 
-**Project Executive Summary:**
+[Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation)
+
+Enterprise FinTech SaaS
+
+ILLUSTRATIVE
+
+$840 CAC / 1.1% Demo Conv → Qualified Pipeline Growth
+
+$290 CAC / 4.6% Demo Conv
+
+## [Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation)
+
+PayGuard was burning $85,000 monthly across Google Ads and LinkedIn without generating qualified enterprise demos. Their website was slow, messaging was uncl...
+
+Web Development & Performance Marketing
+
+[Examine Case Study](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation)
+
+[Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul)
+
+Luxury D2C & Apparel
+
+ILLUSTRATIVE
+
+4.8s Page Load / 1.4% Conv → Net Conversion Surge
+
+0.68s Page Load / 3.9% Conv
+
+## [Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul)
+
 AURA Atelier suffered heavy cart abandonment on mobile devices due to an outdated, plugin-heavy theme with 4.8-second load times and broken mobile layouts.
 
-### Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial
-- **Client**: Apex Industrial
-- **Industry**: Industrial Equipment & B2B Retail | **Discipline**: E-Commerce & Marketplace Management
-- **Quantifiable Metric Shift**: `1.8x ROAS / 34% Buy Box Loss` → `4.6x ROAS / 94% Buy Box Control` (Marketplace Revenue Scale)
-- **Canonical Web URL**: [https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance)
-- **Clean Markdown URL**: [https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance.md](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance.md)
-- **Central Markdown URL**: [https://demo.businesdoctor.com/md/case-studies/multichannel-retail-marketplace-dominance.md](https://demo.businesdoctor.com/md/case-studies/multichannel-retail-marketplace-dominance.md)
+Web Development & UI/UX Design
 
-**Project Executive Summary:**
+[Examine Case Study](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul)
+
+[Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance)
+
+Industrial Equipment & B2B Retail
+
+ILLUSTRATIVE
+
+1.8x ROAS / 34% Buy Box Loss → Marketplace Revenue Scale
+
+4.6x ROAS / 94% Buy Box Control
+
+## [Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance)
+
 Apex Industrial was losing Buy Box share on Amazon and Flipkart due to unauthorized resellers, poor product titles, and unoptimized ad campaigns.
 
----
-*Documented by [BusinessDoctor](https://demo.businesdoctor.com) Client Turnaround Practice.*
+E-Commerce & Marketplace Management
+
+[Examine Case Study](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance)
+
+## Ready to Engineer Measurable Outcomes for Your Enterprise?
+
+Schedule a diagnostic consultation with our enterprise technical leadership. We will audit your existing operations and design a high-ROI transformation roadmap.
+
+[Request Diagnostic Consultation](https://demo.businesdoctor.com/audit) [Speak With a Practice Lead](https://demo.businesdoctor.com/contact)
+
+## Canonical URL
+
+https://demo.businesdoctor.com/case-studies

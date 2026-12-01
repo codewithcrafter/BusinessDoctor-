@@ -408,10 +408,7 @@ require_once __DIR__ . '/includes/header.php';
           Schedule a diagnostic consultation with our enterprise technical leadership. We will audit your existing operations and design a high-ROI transformation roadmap.
         </p>
         <div class="closing-cta-buttons">
-          <a href="<?= appUrl('audit') ?>" class="btn btn-accent btn-lg">
-            <span>Request Diagnostic Consultation</span>
-          </a>
-          <a href="<?= appUrl('contact') ?>" class="btn btn-outline-gold btn-lg">
+          <a href="<?= appUrl('contact') ?>" class="btn btn-accent btn-lg">
             <span>Speak With a Practice Lead</span>
           </a>
         </div>

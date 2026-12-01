@@ -40,9 +40,12 @@ class MarkdownRouter
             self::sendNotFound("Access denied: Administrative and internal endpoints cannot be rendered as Markdown.");
         }
 
-                // Handle direct discovery files: llms.txt, sitemap.xml
+        // Handle direct discovery files: llms.txt, sitemap.xml
         if ($path === '/llms.txt') {
-            $content = SeoSyncEngine::generateLlmsTxt();
+            $physicalLlms = ROOT_PATH . '/llms.txt';
+            $content = (file_exists($physicalLlms) && is_file($physicalLlms))
+                ? (string)file_get_contents($physicalLlms)
+                : SeoSyncEngine::generateLlmsTxt();
             header("Content-Type: text/plain; charset=UTF-8");
             header("Cache-Control: no-cache, no-store, must-revalidate, max-age=0");
             header("Pragma: no-cache");
@@ -83,286 +86,81 @@ class MarkdownRouter
         // Normalize clean route
         $cleanRoute = ($cleanRoute !== '/') ? rtrim($cleanRoute, '/') : '/';
 
-        // Block any request trying to access an index on /md or retired /llms.md or /home.md
+        // Block retired, index, .php.md, hidden dotfiles, and non-md-folder requests
         if ($cleanRoute === '/md' || $cleanRoute === '/md/index' || $cleanRoute === '/llms' || $path === '/llms.md'
-            || $cleanRoute === '/home' || $cleanRoute === '/' || $cleanRoute === '/index' || $path === '/home.md' || $path === '/md/home.md' || $path === '/.md' || $cleanRoute === '/index.php' || $cleanRoute === '/home.php') {
+            || $cleanRoute === '/home' || $cleanRoute === '/' || $cleanRoute === '/index' || $path === '/home.md'
+            || $path === '/md/home.md' || $path === '/.md' || str_ends_with($cleanRoute, '.php')
+            || str_contains($path, '/.')) {
             self::sendNotFound("The requested Markdown document does not exist.");
         }
 
         // ----------------------------------------------------
-        // 1. Central /md/... Sub-repository Mirror Requests (*.md)
+        // 1. Direct /md/... Physical Files ONLY (Strict md/ Folder Match)
         // ----------------------------------------------------
         if (str_starts_with($path, '/md/')) {
-            $subPath = substr($path, 4); // Strip '/md/'
-            if ($subPath === 'index.md' || $subPath === 'index') {
+            $subPath = ltrim(substr($path, 4), '/');
+            if ($subPath === '' || $subPath === 'index.md' || $subPath === 'home.md' || !str_ends_with($subPath, '.md')) {
                 self::sendNotFound("The requested Markdown document does not exist.");
             }
-            $physicalFile = ROOT_PATH . '/md/' . ltrim($subPath, '/');
+            $physicalFile = ROOT_PATH . '/md/' . $subPath;
             if (file_exists($physicalFile) && is_file($physicalFile)) {
                 self::sendResponse(file_get_contents($physicalFile));
             }
-
-            if (str_ends_with($subPath, '.md')) {
-                $subClean = substr($subPath, 0, -3);
-            } else {
-                $subClean = $subPath;
-            }
-
-            if ($subClean === 'home' || $subClean === 'index') {
-                self::sendNotFound("The requested Markdown document does not exist.");
-            }
-            if (in_array($subClean, ['about', 'contact', 'audit', 'services', 'insights', 'case-studies'], true)) {
-                $physicalPage = ROOT_PATH . '/md/' . $subClean . '.md';
-                if (file_exists($physicalPage) && is_file($physicalPage)) {
-                    self::sendResponse(file_get_contents($physicalPage));
-                }
-                self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown($subClean));
-            }
-            if (preg_match('#^(?:services|service|company)/([a-zA-Z0-9_-]+)$#', $subClean, $m)) {
-                self::renderServiceMarkdown($m[1]);
-            }
-            if (preg_match('#^(?:insights|blog)/([a-zA-Z0-9_-]+)$#', $subClean, $m)) {
-                self::renderBlogMarkdown($m[1]);
-            }
-            if (preg_match('#^case-studies/([a-zA-Z0-9_-]+)$#', $subClean, $m)) {
-                self::renderCaseStudyMarkdown($m[1]);
-            }
+            self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
         }
 
         // ----------------------------------------------------
-        // 3. Homepage Markdown: Blocked & Retired
+        // 2. Clean Canonical URLs Mapped Strictly to Physical Files in md/
+        //    No dynamic fallback generation, no legacy aliases, no files outside md/
         // ----------------------------------------------------
-        if ($cleanRoute === '/' || $cleanRoute === '/index.php' || $cleanRoute === '/home' || $cleanRoute === '/index' || $cleanRoute === '/home.php') {
-            self::sendNotFound("The requested Markdown document does not exist.");
-        }
 
-        // ----------------------------------------------------
-        // 4. About Page Markdown: /about.php.md, /about.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/about.php' || $cleanRoute === '/about') {
-            $physicalAbout = ROOT_PATH . '/md/about.md';
-            if (file_exists($physicalAbout) && is_file($physicalAbout)) {
-                self::sendResponse(file_get_contents($physicalAbout));
-            }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('about'));
-        }
-
-        // ----------------------------------------------------
-        // 5. Contact Page Markdown: /contact.php.md, /contact.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/contact.php' || $cleanRoute === '/contact') {
-            $physicalContact = ROOT_PATH . '/md/contact.md';
-            if (file_exists($physicalContact) && is_file($physicalContact)) {
-                self::sendResponse(file_get_contents($physicalContact));
-            }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('contact'));
-        }
-
-        // ----------------------------------------------------
-        // 6. Services Overview: /services.md, /services, /company.md
-        // ----------------------------------------------------
-        if (in_array($cleanRoute, ['/services', '/services.php', '/company', '/company-in-delhi', '/digital-marketing-company-in-delhi'], true)) {
-            $physicalServices = ROOT_PATH . '/md/services.md';
-            if (file_exists($physicalServices) && is_file($physicalServices)) {
-                self::sendResponse(file_get_contents($physicalServices));
-            }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('services'));
-        }
-
-        // ----------------------------------------------------
-        // 7. Individual Service Detail Pages:
-        //    A: /{slug}-company-in-delhi.md & /seo-services-in-delhi.md
-        //    B: /service/{slug}.md
-        //    C: /services/{slug}.md
-        //    D: /service-detail.php.md?slug={slug}
-        // ----------------------------------------------------
-        if (preg_match('#^/(?:service|services|company)/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m) || preg_match('#^/([a-zA-Z0-9_-]+-(?:company|services)-in-delhi)$#', $cleanRoute, $m) || preg_match('#^/([a-zA-Z0-9_-]+)-(?:company|services)-in-delhi$#', $cleanRoute, $m)) {
-            if ($m[1] === 'digital-marketing') {
-                $physicalServices = ROOT_PATH . '/md/services.md';
-                if (file_exists($physicalServices) && is_file($physicalServices)) {
-                    self::sendResponse(file_get_contents($physicalServices));
-                }
-                self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('services'));
-            }
-            self::renderServiceMarkdown($m[1]);
-        }
-        if ($cleanRoute === '/service-detail.php' || $cleanRoute === '/service-detail') {
-            $slug = $params['slug'] ?? '';
-            if (empty($slug)) {
-                self::sendNotFound("No practice discipline slug was specified.");
-            }
-            self::renderServiceMarkdown((string)$slug);
-        }
-
-        // ----------------------------------------------------
-        // 8. Blog Listing: /blog.md, /blog.php.md, /insights.php.md, /insights.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/blog' || $cleanRoute === '/blog.php' || $cleanRoute === '/insights.php' || $cleanRoute === '/insights') {
-            $physicalInsights = ROOT_PATH . '/md/insights.md';
-            if (file_exists($physicalInsights) && is_file($physicalInsights)) {
-                self::sendResponse(file_get_contents($physicalInsights));
-            }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('insights'));
-        }
-
-        // ----------------------------------------------------
-        // 9. Individual Blog Detail:
-        //    A: /blog/{slug}.md (Canonical)
-        //    B: /insights/{slug}.md (301 redirect to /blog/{slug}.md)
-        //    C: /insight-detail.php.md?slug={slug}
-        // ----------------------------------------------------
+        // A. Blog article: /blog/{slug}.md -> md/insights/{slug}.md (or md/blog/{slug}.md)
         if (preg_match('#^/blog/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {
-            self::renderBlogMarkdown($m[1]);
-        }
-        if (preg_match('#^/insights/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {
-            $targetSlug = $m[1];
-            header("Location: " . SeoSyncEngine::getBaseUrl() . "/blog/" . $targetSlug . ".md", true, 301);
-            exit;
-        }
-        if ($cleanRoute === '/insight-detail.php' || $cleanRoute === '/insight-detail' || $cleanRoute === '/blog-detail.php' || $cleanRoute === '/blog-detail') {
-            $slug = $params['slug'] ?? '';
-            if (empty($slug)) {
-                self::sendNotFound("No blog article slug was specified in query parameters.");
+            $slug = $m[1];
+            foreach (['/md/insights/' . $slug . '.md', '/md/blog/' . $slug . '.md'] as $relCandidate) {
+                $candidate = ROOT_PATH . $relCandidate;
+                if (file_exists($candidate) && is_file($candidate)) {
+                    self::sendResponse(file_get_contents($candidate));
+                }
             }
-            self::renderBlogMarkdown((string)$slug);
+            self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
         }
 
-        // ----------------------------------------------------
-        // 10. Case Studies Listing: /case-studies.php.md, /case-studies.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/case-studies.php' || $cleanRoute === '/case-studies') {
-            $physicalCases = ROOT_PATH . '/md/case-studies.md';
-            if (file_exists($physicalCases) && is_file($physicalCases)) {
-                self::sendResponse(file_get_contents($physicalCases));
-            }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('case-studies'));
-        }
-
-        // ----------------------------------------------------
-        // 11. Individual Case Study Detail:
-        //     A: /case-study-detail.php.md?slug={slug}
-        //     B: /case-studies/{slug}.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/case-study-detail.php' || $cleanRoute === '/case-study-detail') {
-            $slug = $params['slug'] ?? '';
-            if (empty($slug)) {
-                self::sendNotFound("No case study slug was specified in query parameters.");
-            }
-            self::renderCaseStudyMarkdown((string)$slug);
-        }
+        // B. Case study detail: /case-studies/{slug}.md -> md/case-studies/{slug}.md
         if (preg_match('#^/case-studies/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {
-            self::renderCaseStudyMarkdown($m[1]);
-        }
-
-        // ----------------------------------------------------
-        // 12. Digital Audit: /audit.php.md, /audit.md, /diagnostic.php.md, /diagnostic.md
-        // ----------------------------------------------------
-        if ($cleanRoute === '/audit.php' || $cleanRoute === '/audit' || $cleanRoute === '/diagnostic.php' || $cleanRoute === '/diagnostic') {
-            $physicalAudit = ROOT_PATH . '/md/audit.md';
-            if (file_exists($physicalAudit) && is_file($physicalAudit)) {
-                self::sendResponse(file_get_contents($physicalAudit));
+            $candidate = ROOT_PATH . '/md/case-studies/' . $m[1] . '.md';
+            if (file_exists($candidate) && is_file($candidate)) {
+                self::sendResponse(file_get_contents($candidate));
             }
-            self::sendResponse(SeoSyncEngine::generateStaticPageMarkdown('audit'));
+            self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
         }
 
-        // ----------------------------------------------------
-        // 13. Direct / Custom Physical Markdown Files in /md/
-        //     e.g. /custom-page.md -> ROOT_PATH/md/custom-page.md
-        // ----------------------------------------------------
-        $trimmedRoute = trim($cleanRoute, '/');
-        if ($trimmedRoute !== '') {
-            $customCandidate1 = ROOT_PATH . '/md/' . $trimmedRoute . '.md';
-            $customCandidate2 = ROOT_PATH . '/md/' . $trimmedRoute;
-            if (file_exists($customCandidate1) && is_file($customCandidate1)) {
-                self::sendResponse(file_get_contents($customCandidate1));
+        // C. Root static/custom pages & canonical service pages: /{name}.md
+        //    Checks md/{name}.md (or md/insights.md for /blog.md), then md/services/{name}.md
+        if (preg_match('#^/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {
+            $name = $m[1];
+            if (!in_array($name, ['home', 'index', 'llms'], true)) {
+                $rootCandidate = ROOT_PATH . '/md/' . $name . '.md';
+                if (file_exists($rootCandidate) && is_file($rootCandidate)) {
+                    self::sendResponse(file_get_contents($rootCandidate));
+                }
+                if ($name === 'blog') {
+                    $insightsListing = ROOT_PATH . '/md/insights.md';
+                    if (file_exists($insightsListing) && is_file($insightsListing)) {
+                        self::sendResponse(file_get_contents($insightsListing));
+                    }
+                }
+                $serviceCandidate = ROOT_PATH . '/md/services/' . $name . '.md';
+                if (file_exists($serviceCandidate) && is_file($serviceCandidate)) {
+                    self::sendResponse(file_get_contents($serviceCandidate));
+                }
             }
-            if (file_exists($customCandidate2) && is_file($customCandidate2)) {
-                self::sendResponse(file_get_contents($customCandidate2));
-            }
         }
 
         // ----------------------------------------------------
-        // 14. Direct Physical Root Markdown Files (e.g. llms.md)
+        // 3. Everything Else: Strict 404 (Only physical files in md/ are served)
         // ----------------------------------------------------
-        $rootTarget = ROOT_PATH . '/' . ltrim($path, '/');
-        if (file_exists($rootTarget) && is_file($rootTarget)) {
-            self::sendResponse(file_get_contents($rootTarget));
-        }
-
-        // ----------------------------------------------------
-        // 15. Fallback: 404 for Unknown or Unmapped Route
-        // ----------------------------------------------------
-        self::sendNotFound("The requested Markdown document '{$path}' does not correspond to any published public page.");
-    }
-
-    /**
-     * Resolve and render an individual Service practice area
-     */
-    private static function renderServiceMarkdown(string $slug): void
-    {
-        $physicalFile = ROOT_PATH . '/md/services/' . $slug . '.md';
-        if (file_exists($physicalFile) && is_file($physicalFile)) {
-            self::sendResponse(file_get_contents($physicalFile));
-        }
-
-        $practice = getPracticeBySlug($slug);
-        if (!$practice) {
-            self::sendNotFound("Practice discipline '{$slug}' does not exist or is not active.");
-        }
-
-        self::sendResponse(SeoSyncEngine::generateServiceMarkdown($practice['slug'], $practice));
-    }
-
-    /**
-     * Resolve and render an individual published Blog Article
-     */
-    private static function renderBlogMarkdown(string $slug): void
-    {
-        $physicalFile = ROOT_PATH . '/md/insights/' . $slug . '.md';
-        if (file_exists($physicalFile) && is_file($physicalFile)) {
-            self::sendResponse(file_get_contents($physicalFile));
-        }
-
-        try {
-            $pdo = Database::getConnection();
-            $stmt = $pdo->prepare("SELECT * FROM insights WHERE slug = ? AND status = 'published' AND is_deleted = 0 LIMIT 1");
-            $stmt->execute([$slug]);
-            $blog = $stmt->fetch();
-
-            if (!$blog) {
-                self::sendNotFound("The requested blog article '{$slug}' does not exist or has been unpublished.");
-            }
-
-            self::sendResponse(SeoSyncEngine::generateBlogMarkdown($blog));
-        } catch (Exception $e) {
-            self::sendNotFound("Database resolution error for article '{$slug}'.");
-        }
-    }
-
-    /**
-     * Resolve and render an individual published Case Study
-     */
-    private static function renderCaseStudyMarkdown(string $slug): void
-    {
-        $physicalFile = ROOT_PATH . '/md/case-studies/' . $slug . '.md';
-        if (file_exists($physicalFile) && is_file($physicalFile)) {
-            self::sendResponse(file_get_contents($physicalFile));
-        }
-
-        try {
-            $pdo = Database::getConnection();
-            $stmt = $pdo->prepare("SELECT * FROM case_studies WHERE slug = ? AND status = 'published' AND is_deleted = 0 LIMIT 1");
-            $stmt->execute([$slug]);
-            $case = $stmt->fetch();
-
-            if (!$case) {
-                self::sendNotFound("The requested case study '{$slug}' does not exist or has been unpublished.");
-            }
-
-            self::sendResponse(SeoSyncEngine::generateCaseStudyMarkdown($case));
-        } catch (Exception $e) {
-            self::sendNotFound("Database resolution error for case study '{$slug}'.");
-        }
+        self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
     }
 
     /**
@@ -394,8 +192,7 @@ class MarkdownRouter
         if (!empty($reason)) {
             echo "> **Diagnostic Notice**: " . htmlspecialchars($reason) . "\n\n";
         }
-        echo "Please explore our available public documentation at the master index:\n";
-        echo "- Master Markdown Index: [{$baseUrl}/md]({$baseUrl}/md)\n";
+        echo "Please explore our available AI discovery manifest:\n";
         echo "- AI Discovery Document: [{$baseUrl}/llms.txt]({$baseUrl}/llms.txt)\n";
         exit;
     }

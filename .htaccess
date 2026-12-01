@@ -29,8 +29,8 @@ AddType text/markdown .md
     RewriteCond %{THE_REQUEST} \s/+index\.php[\s\?] [NC]
     RewriteRule ^index\.php$ / [R=301,L]
 
-    RewriteCond %{THE_REQUEST} \s/+(about|contact|audit|diagnostic|case-studies|services)\.php[\s\?] [NC]
-    RewriteRule ^(about|contact|audit|diagnostic|case-studies|services)\.php$ /$1 [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+(about|contact|case-studies|services)\.php[\s\?] [NC]
+    RewriteRule ^(about|contact|case-studies|services)\.php$ /$1 [R=301,L]
 
     RewriteCond %{THE_REQUEST} \s/+(insights|blog)\.php[\s\?] [NC]
     RewriteRule ^(insights|blog)\.php$ /blog [R=301,L]
@@ -58,19 +58,16 @@ AddType text/markdown .md
     # Handled BEFORE HTML/PHP rewrites and custom 404 handlers
     # ============================================================
 
-    # Block retired markdown files (/home.md, /md/home.md, /llms.md, /.md)
-    RewriteRule ^(?:home\.md|md/home\.md|llms\.md|\.md|index\.md|md/index\.md)$ - [R=404,L]
+    # Block retired markdown files, audit routes, index routes, and hidden dotfiles in md/
+    RewriteRule ^(?:home\.md|md/home\.md|llms\.md|\.md|index\.md|md/index\.md|md/?|audit\.md|md/audit\.md)$ - [R=404,L]
+    RewriteRule ^(?:audit|diagnostic)(?:/|\.php)?$ - [R=404,L]
+    RewriteRule ^md/\. - [F,L]
 
-    # 1. Clean Markdown Gateway: /md or /md/
-    RewriteRule ^md/?$ markdown-router.php [L,QSA]
+    # 1. Clean Discovery Endpoints
     RewriteRule ^sitemap\.xml$ markdown-router.php [L,QSA]
     RewriteRule ^llms\.txt$ markdown-router.php [L,QSA]
 
-    # Direct static serving for static .php.md endpoints when physical file exists in /md/
-    RewriteCond %{DOCUMENT_ROOT}/md/$1.md -f
-    RewriteRule ^([a-zA-Z0-9_-]+)\.php\.md$ md/$1.md [L]
-
-    # 2. Universal Markdown Routing:
+    # 2. Universal Markdown Routing (strictly mapped to physical files in md/ via markdown-router.php):
     RewriteCond %{REQUEST_URI} !^/markdown-router\.php
     RewriteRule (\.md$|^md/|^llms\.txt$|^sitemap\.xml$) markdown-router.php [L,QSA]
 
@@ -139,7 +136,7 @@ AddType text/markdown .md
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^case-studies/?$ case-studies.php [L,QSA]
 
-    # Clean Core Pages: /about, /contact, /audit
+    # Clean Core Pages: /about, /contact
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^about/?$ about.php [L,QSA]
@@ -147,10 +144,6 @@ AddType text/markdown .md
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^contact/?$ contact.php [L,QSA]
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^audit/?$ audit.php [L,QSA]
 
     # Clean Admin Gateway Rewriting: /admin -> admin/index.php
     RewriteCond %{REQUEST_FILENAME} !-f

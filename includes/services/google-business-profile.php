@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>GOOGLE BUSINESS PROFILE MANAGEMENT COMPANY IN DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          Google Business Profile Management Company in Delhi <br><span class="text-brand">for More Calls, Directions and Local Leads</span>
+          Google Business Profile Management Company in Delhi <span class="text-brand">for More Calls, Directions and Local Leads</span>
         </h1>
         <p class="srv-hero-desc">
           We manage your Google Business Profile including setting up your profile, managing your reviews, posts and monthly reports. We work with local retailers, clinics, restaurants and multi-branch brands throughout Delhi NCR. If you're looking for a Google Business Profile management company in Delhi that can track genuine calls and visits, simply send us your profile link and we'll provide a free audit.
@@ -99,9 +99,9 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.maps :: local-pack-engine</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
               <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// GOOGLE MAPS 3-PACK RANKING TRAJECTORY</text>
-              <path d="M 65 175 L 140 145 L 230 160 L 320 115 L 410 130 L 520 75" stroke="#34D399" stroke-width="3" fill="none"/>
-              <circle cx="520" cy="75" r="5" fill="#34D399"/>
-              <text x="430" y="65" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold">Top 3 Maps Rank</text>
+              <path d="M 65 182 L 140 155 L 230 168 L 320 132 L 410 144 L 520 112" stroke="#34D399" stroke-width="3" fill="none"/>
+              <circle cx="520" cy="112" r="5" fill="#34D399"/>
+              <text x="536" y="96" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="end">Top 3 Maps Rank</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
               <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// CALL CONVERSIONS</text>
               <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">Direct Calls</text>
@@ -111,7 +111,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="330" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// REVIEW REPUTATION</text>
               <text x="330" y="305" fill="#06B5F9" font-family="sans-serif" font-size="28" font-weight="900">100%</text>
               <text x="330" y="330" fill="#B8C7D9" font-family="sans-serif" font-size="12">Review Replies &bull; QR Setup</text>
-              <text x="330" y="365" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="600">Full Profile Ownership Stays With You</text>
+              <text x="330" y="365" fill="#34D399" font-family="sans-serif" font-size="11.5" font-weight="600">Full Profile Ownership Stays With You</text>
             </svg>
           </div>
         </div>
@@ -859,10 +859,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Audit &amp; Quote</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Local Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

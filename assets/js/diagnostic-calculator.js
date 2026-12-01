@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (practiceEl) practiceEl.textContent = practice;
     
     if (actionBtn) {
-      actionBtn.href = `audit.php?bottleneck=${encodeURIComponent(state.bottleneck)}&revenue=${encodeURIComponent(state.revenue)}&model=${encodeURIComponent(state.model)}`;
+      actionBtn.href = `/contact?notes=${encodeURIComponent('Bottleneck: ' + state.bottleneck + ', Revenue: ' + state.revenue + ', Model: ' + state.model)}`;
     }
   }
 

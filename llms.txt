@@ -1,40 +1,50 @@
 # BusinesDoctor
-> Engineering Technology. Accelerating Digital Growth.
 
-BusinesDoctor is an enterprise digital services practice delivering full-stack software development, performance digital marketing, UI/UX architecture, e-commerce marketplace scaling, creative video production, and cloud IT infrastructure.
+> BusinesDoctor is an IT solutions and digital growth company providing custom web and software development, digital marketing, UI/UX design, e-commerce and marketplace management, creative production, cloud solutions, and IT consulting for businesses.
 
 Website: https://demo.businesdoctor.com/
 
-This index links to Markdown resources intended for AI/LLM consumption. All listed URLs must be verified canonical pages reflecting published website content.
+This index links to Markdown versions intended for AI/LLM consumption. Listed URLs are based on pages discovered on the published website.
 
-## Core Practice Disciplines
-- [SMO Company in Delhi](https://demo.businesdoctor.com/smo-company-in-delhi): Business Doctor is a digital marketing company that provides SMO services in Delhi. We improve your social media profiles through keyword optimization, bio optimization, follower retention, referral traffic, content strategy and more. We create consistent and result oriented social media strategies that help your business to grow organically.
-- [Google Business Profile Management company in Delhi](https://demo.businesdoctor.com/google-business-profile-company-in-delhi): Business Doctor provides profile setup, profile optimisation, Google Maps visibility, local seo, customer engagement and more. We are the best digital marketing company in delhi. This helps you get more enquiries, increase Google visibility, brand awareness, website traffic, customer trust and more. Our goal is to make your business more visible on Google Search and Google Maps so that you get more leads.
-- [PPC Company in Delhi](https://demo.businesdoctor.com/ppc-company-in-delhi): Business Doctor is a Digital Marketing Company in Delhi that uses your advertising budget efficiently. Our experts create and manage high ROI ad campaigns on Google Search, YouTube, Meta, LinkedIn and more platforms. We are a PPC Company in Delhi that creates a custom landing page for your website and optimises ad bidding strategies, so that you get more customers at a lower cost.
-- [Ecommerce Management Company in Delhi](https://demo.businesdoctor.com/ecommerce-management-company-in-delhi): BusinessDoctor is an ecommerce management company in Delhi that takes over the daily work, like your website, listings, ads, orders and marketplace accounts. You focus on your product. We focus on making every sale count. No big promises, just steady work, clear reports and real profit at the end of the month.
-- [Graphic Design company in delhi](https://demo.businesdoctor.com/graphic-design-company-in-delhi): BusinessDoctor is a graphic design company based in Delhi that can create an amazing logo, brand identity, packaging, brochures and ad creatives. This will help your business by increasing phone calls, questions and sales. We can quickly sort out any issues with your current design and make your brand look iconic.
-- [SEO Company in Delhi](https://demo.businesdoctor.com/seo-services-in-delhi): Boost your online presence and improve the search visibility of your business with a reliable SEO company in Delhi. Business Doctor Digital Marketing Company in Delhi offers a complete Seo solution for your business, including technical seo, on page seo, off page seo, local seo service, keyword strategy and quality link building that help your business grow and build a strong online presence.
-- [Social Media Marketing Company in Delhi](https://demo.businesdoctor.com/social-media-marketing-company-in-delhi): Grow your business with a social media marketing company in Delhi. Business Doctor can help your business by enhancing your brand visibility on different social media platforms and providing your business with new opportunities. By using strategic, creative and performance based social media marketing campaigns
-- [Video editing company in delhi](https://demo.businesdoctor.com/video-editing-company-in-delhi): Video editing is not just joining the clips together. It's more about creating engaging stories, adding smooth transitions, animation, perfect sound effects and more. BusinessDoctor is a video editing company in Delhi that provides you with the best video editing, we turn your raw footage into high-quality videos that grab attention.
-- [Web Development Company in Delhi](https://demo.businesdoctor.com/web-development-company-in-delhi): Businessdoctor is a Digital Marketing Company in Delhi that designs user friendly, fast websites, client portals and secure web applications for companies in Delhi. We build every website from scratch, not just a template. We use modern technologies like PHP 8+ and JavaScript to make your website fast and smooth.
-- [Product photography company in delhi](https://demo.businesdoctor.com/product-photography-company-in-delhi): Product photography is not just about clicking pictures of your product is more about having the right angle, right lighting, right background and more, which makes your product more premium. Business Doctor is a digital marketing comapny in delhi that provides product photography services. Our professional team manages everything from the background to the camera angle that makes your product more realistic
+## Home
+
+- [BusinesDoctor — Enterprise IT Solutions & Digital Growth](https://demo.businesdoctor.com/): BusinesDoctor brings together custom technology engineering, performance marketing, design, and marketplace operations to help businesses improve digital performance and scale.
 
 ## Company
-- [BusinesDoctor Homepage](https://demo.businesdoctor.com/): Primary enterprise portal outlining technology capabilities, client transformations, and strategic consulting frameworks.
-- [About BusinesDoctor](https://demo.businesdoctor.com/about): Digital marketing practice methodology, engineering principles, and core consulting values.
-- [Contact Us](https://demo.businesdoctor.com/contact): Direct communication channels, enterprise project scoping, consultation requests, and verified headquarters address.
-- [Digital Architecture Audit](https://demo.businesdoctor.com/audit): Complimentary diagnostic benchmarking technical bottlenecks, Core Web Vitals, conversion leaks, and infrastructure readiness.
 
-## Published Editorial & Insights
-- [Why Your Website Is Losing Customers: 7 Performance Issues You Should Fix](https://demo.businesdoctor.com/blog/website-performance-issues-losing-customers): Your website is often the first interaction a potential customer has with your business. Identify 7 critical performance bottlenecks driving visitors away an...
-- [Modern UI/UX Design as a Revenue Multiplier: Why Premium Design Eliminates Price Resistance](https://demo.businesdoctor.com/blog/brand-architecture-as-risk-mitigation): Commoditized businesses compete on price and face low margins. How professional UI/UX design and consistent visual identity elevate your brand into an indust...
-- [The Speed Advantage: How Sub-Second Load Times Drive Search Rankings and Sales](https://demo.businesdoctor.com/blog/core-web-vitals-and-enterprise-valuation): Page speed is a major ranking factor for Google and a critical driver of user conversions. An engineering breakdown of how clean architecture delivers sub-se...
-- [Why Increasing Ad Spend on a Slow, Broken Website Drains Your Marketing Budget](https://demo.businesdoctor.com/blog/the-symptom-trap-why-ad-spend-fails-broken-funnels): When customer acquisition costs rise, marketing agencies often suggest doubling the ad budget. Learn why auditing web performance, mobile speed, and user exp...
+- [About BusinesDoctor](https://demo.businesdoctor.com/about.php): Learn about BusinesDoctor's philosophy, operating standards, mission, vision, leadership, and integrated approach to technology and digital growth.
+- [Contact BusinesDoctor](https://demo.businesdoctor.com/contact): Contact the team for project proposals, technical consultations, digital growth requirements, and enterprise enquiries.
 
-## Client Case Studies & Proven Results
-- [Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation): [Enterprise FinTech SaaS] ($840 CAC / 1.1% Demo Conv → $290 CAC / 4.6% Demo Conv) PayGuard was burning $85,000 monthly across Google Ads and LinkedIn without generating qualified enterprise demos. Their website was slow...
-- [Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul): [Luxury D2C & Apparel] (4.8s Page Load / 1.4% Conv → 0.68s Page Load / 3.9% Conv) AURA Atelier suffered heavy cart abandonment on mobile devices due to an outdated, plugin-heavy theme with 4.8-second load times and brok...
-- [Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance): [Industrial Equipment & B2B Retail] (1.8x ROAS / 34% Buy Box Loss → 4.6x ROAS / 94% Buy Box Control) Apex Industrial was losing Buy Box share on Amazon and Flipkart due to unauthorized resellers, poor product titles, and unoptimized ad ca...
+## Services
 
-## Public Tools & Resources
-- [XML Sitemap](https://demo.businesdoctor.com/sitemap.xml): Complete search engine index containing verified canonical URLs for all public pages, services, articles, and case studies.
+- [IT Services — BusinesDoctor](https://demo.businesdoctor.com/services): Overview of BusinesDoctor's digital marketing and technology services for businesses, including social media optimization, local search, paid advertising, e-commerce, design, SEO, creative production, and web development.
+- [SMO — Social Media Optimization](https://demo.businesdoctor.com/smo-company-in-delhi): Social profile and bio optimization, content planning, brand consistency, community engagement, and organic social reach.
+- [Google Business Profile Management](https://demo.businesdoctor.com/google-business-profile-company-in-delhi): Google Business Profile setup, verification, local search visibility, Maps optimization, review management, and local lead generation.
+- [PPC / Paid Ads](https://demo.businesdoctor.com/ppc-company-in-delhi): Paid advertising campaigns across Google Search, Performance Max, Meta, YouTube, and LinkedIn, with conversion tracking and campaign optimization.
+- [Ecommerce Management](https://demo.businesdoctor.com/ecommerce-management-company-in-delhi): Amazon, Flipkart, and Shopify marketplace operations, catalogue optimization, A+ content, sponsored campaigns, and Buy Box management.
+- [Graphic Design](https://demo.businesdoctor.com/graphic-design-company-in-delhi): Corporate identity, logo systems, brand guidelines, marketing creatives, pitch decks, brochures, and visual communication.
+- [SEO Services in Delhi](https://demo.businesdoctor.com/seo-services-in-delhi): Technical SEO, on-page optimization, Core Web Vitals, content architecture, link building, and structured data implementation.
+- [Social Media Marketing](https://demo.businesdoctor.com/social-media-marketing-company-in-delhi): Social media strategy, editorial calendars, community management, influencer coordination, paid social campaigns, and audience engagement.
+- [Product Photography](https://demo.businesdoctor.com/product-photography-company-in-delhi): Commercial and e-commerce product photography, lifestyle shoots, 360-degree product imagery, retouching, and marketplace-ready visuals.
+- [Video Editing](https://demo.businesdoctor.com/video-editing-company-in-delhi): Reels and Shorts editing, corporate videos, product videos, motion graphics, colour grading, and performance-focused video creatives.
+- [Web Development](https://demo.businesdoctor.com/web-development-company-in-delhi): Custom business websites, web applications, client portals, secure database solutions, and performance-focused web development.
+
+## Blog
+
+- [Why Your Website Is Losing Customers: 7 Performance Issues You Should Fix](https://demo.businesdoctor.com/blog/website-performance-issues-losing-customers): Identify website performance problems involving loading speed, mobile experience, navigation, calls to action, SEO, media optimization, and trust signals.
+- [Modern UI/UX Design as a Revenue Multiplier: Why Premium Design Eliminates Price Resistance](https://demo.businesdoctor.com/blog/brand-architecture-as-risk-mitigation): Explains how professional UI/UX, consistent visual identity, and design systems improve credibility and reduce friction in customer journeys.
+- [The Speed Advantage: How Sub-Second Load Times Drive Search Rankings and Sales](https://demo.businesdoctor.com/blog/core-web-vitals-and-enterprise-valuation): An engineering-focused overview of Core Web Vitals, page speed, website architecture, and their relationship with search visibility and conversions.
+- [Why Increasing Ad Spend on a Slow, Broken Website Drains Your Marketing Budget](https://demo.businesdoctor.com/blog/the-symptom-trap-why-ad-spend-fails-broken-funnels): Explores why increasing paid media budgets cannot compensate for broken websites and conversion funnels.
+
+## Case Studies
+
+- [Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation): A FinTech SaaS case study covering website and funnel improvements, Google Ads and LinkedIn campaign restructuring, and increased demo bookings.
+- [Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul): An e-commerce case study focused on custom storefront engineering, mobile performance, checkout improvements, and revenue growth.
+- [Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance): A marketplace growth case study covering Amazon and Flipkart catalogue optimization, Buy Box protection, and advertising performance.
+
+## Important Website Links
+
+- [Services](https://demo.businesdoctor.com/services)
+- [Blog listing](https://demo.businesdoctor.com/blog)
+- [Case studies listing](https://demo.businesdoctor.com/case-studies)
+- [Contact](https://demo.businesdoctor.com/contact)

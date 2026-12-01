@@ -3,8 +3,10 @@
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $file = __DIR__ . $uri;
 
-// Block /md, /home.md, /md/home.md, /.md and retired /llms.md so NO markdown file is served
-if ($uri === '/md' || $uri === '/md/' || $uri === '/md/index' || $uri === '/md/index.php' || $uri === '/md/index.md' || $uri === '/llms.md' || $uri === '/home.md' || $uri === '/md/home.md' || $uri === '/.md' || $uri === '/home.php.md' || $uri === '/index.php.md' || $uri === '/index.md') {
+// Block /md, /audit, /diagnostic, /home.md, /md/home.md, /.md, dotfiles inside /md/, and retired /llms.md
+if ($uri === '/md' || $uri === '/md/' || $uri === '/md/index' || $uri === '/md/index.php' || $uri === '/md/index.md' || $uri === '/llms.md' || $uri === '/home.md' || $uri === '/md/home.md' || $uri === '/.md' || $uri === '/home.php.md' || $uri === '/index.php.md' || $uri === '/index.md' || str_starts_with($uri, '/md/.')
+    || $uri === '/audit' || $uri === '/audit/' || $uri === '/audit.php' || $uri === '/audit.md' || $uri === '/md/audit.md'
+    || $uri === '/diagnostic' || $uri === '/diagnostic/' || $uri === '/diagnostic.php' || $uri === '/diagnostic.md') {
     http_response_code(404);
     echo "404 Not Found";
     return true;
@@ -83,10 +85,6 @@ if (str_ends_with($uri, '.php') && !str_starts_with($uri, '/admin/') && !str_sta
         } else {
             header("Location: /case-studies", true, 301);
         }
-        exit;
-    }
-    if ($uri === '/audit.php' || $uri === '/diagnostic.php') {
-        header("Location: /audit" . $qs, true, 301);
         exit;
     }
     if ($uri === '/about.php') {
@@ -184,7 +182,7 @@ if ($uri === '/case-studies' || $uri === '/case-studies/') {
     return true;
 }
 
-// 8. Clean Core Public Pages (/about, /contact, /audit)
+// 8. Clean Core Public Pages (/about, /contact)
 if ($uri === '/about' || $uri === '/about/') {
     require __DIR__ . '/about.php';
     return true;
@@ -192,11 +190,6 @@ if ($uri === '/about' || $uri === '/about/') {
 
 if ($uri === '/contact' || $uri === '/contact/') {
     require __DIR__ . '/contact.php';
-    return true;
-}
-
-if ($uri === '/audit' || $uri === '/audit/' || $uri === '/diagnostic' || $uri === '/diagnostic/') {
-    require __DIR__ . '/audit.php';
     return true;
 }
 

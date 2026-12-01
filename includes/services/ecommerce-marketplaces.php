@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>OMNICHANNEL COMMERCE &amp; MARKETPLACE SCALING</span>
         </div>
         <h1 class="srv-hero-title">
-          Scaling Multi-Channel <br><span class="text-brand">E-Commerce &amp; Marketplace Dominance</span>
+          Scaling Multi-Channel <span class="text-brand">E-Commerce &amp; Marketplace Dominance</span>
         </h1>
         <p class="srv-hero-desc">
           We engineer high-growth digital commerce infrastructure: bespoke D2C storefronts, Amazon &amp; Flipkart marketplace optimization, algorithmic advertising, Buy Box protection, and automated multi-channel inventory feeds.
@@ -1070,10 +1070,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

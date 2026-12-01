@@ -18,12 +18,17 @@ $practices = getPracticeAreas();
       <!-- Col 1: Brand & Overview -->
       <div class="footer-col footer-brand">
         <a href="<?= appUrl() ?>" class="brand-logo" style="color: #ffffff;" aria-label="BusinessDoctor Home">
-          <img src="<?= getAssetUrl('assets/img/bdr_logo_transparent.png') ?>" alt="BusinessDoctor Logo" class="brand-logo-img" width="1816" height="1131" style="height: 52px; width: auto; max-width: 150px; object-fit: contain; aspect-ratio: 1816 / 1131; display: block;">
+          <img src="<?= getAssetUrl('assets/img/bdr_logo_transparent.png') ?>" alt="BusinessDoctor Logo"
+            class="brand-logo-img" width="1816" height="1131"
+            style="height: 52px; width: auto; max-width: 150px; object-fit: contain; aspect-ratio: 1816 / 1131; display: block;">
         </a>
         <p>
-          Established international IT solutions and digital growth firm. We engineer high-performance web software, execute data-driven digital marketing, design distinctive brand systems, and scale multi-channel marketplace operations.
+          Established international IT solutions and digital growth firm. We engineer high-performance web software,
+          execute data-driven digital marketing, design distinctive brand systems, and scale multi-channel marketplace
+          operations.
         </p>
-        <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent);">
+        <div
+          style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent);">
           <span class="pill-dot"></span>
           <span>ENTERPRISE ENGINEERING & DIGITAL OPERATIONS ACTIVE 24/7</span>
         </div>
@@ -46,11 +51,10 @@ $practices = getPracticeAreas();
         <h4 class="footer-title">Enterprise</h4>
         <div class="footer-links">
           <a href="<?= appUrl('about') ?>" class="footer-link">About BusinessDoctor</a>
-          <a href="<?= appUrl('audit') ?>" class="footer-link">Free Technical Digital Audit</a>
           <a href="<?= appUrl('case-studies') ?>" class="footer-link">Client Case Studies</a>
           <a href="<?= getBlogListingUrl() ?>" class="footer-link">Blogs &amp; Resources</a>
           <a href="<?= appUrl('contact') ?>" class="footer-link">Consultation &amp; Contact</a>
-          <a href="<?= appUrl('admin/login.php') ?>" class="footer-link" style="color: #8FA3B8;">Project Console (Admin)</a>
+
         </div>
       </div>
 
@@ -58,12 +62,14 @@ $practices = getPracticeAreas();
       <div class="footer-col">
         <h4 class="footer-title">Perspectives Newsletter</h4>
         <p style="font-size: 0.88rem; color: #B8C7D9; margin-bottom: 1.25rem;">
-          Subscribe to our executive brief covering software engineering architectures, SEO algorithms, and digital growth frameworks.
+          Subscribe to our executive brief covering software engineering architectures, SEO algorithms, and digital
+          growth frameworks.
         </p>
         <form class="newsletter-form" action="<?= appUrl('api/newsletter-subscribe.php') ?>" method="POST">
           <input type="hidden" name="csrf_token" value="<?= getCsrfToken() ?>">
           <div style="display: flex; gap: 0.5rem; width: 100%;">
-            <input type="email" name="email" required placeholder="executive@enterprise.com" class="cta-input" style="font-size: 0.88rem; padding: 0.75rem 1rem;">
+            <input type="email" name="email" required placeholder="executive@enterprise.com" class="cta-input"
+              style="font-size: 0.88rem; padding: 0.75rem 1rem;">
             <button type="submit" class="btn btn-accent btn-sm" style="flex-shrink: 0;">
               Subscribe
             </button>
@@ -121,25 +127,30 @@ $practices = getPracticeAreas();
   </a>
 </aside>
 <style>
-.floating-contact-btn:hover {
-  transform: translateY(-3px) scale(1.05);
-}
-.floating-call-btn:hover {
-  box-shadow: 0 6px 22px rgba(6, 181, 249, 0.65) !important;
-}
-.floating-wa-btn:hover {
-  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65) !important;
-}
+  .floating-contact-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .floating-call-btn:hover {
+    box-shadow: 0 6px 22px rgba(6, 181, 249, 0.65) !important;
+  }
+
+  .floating-wa-btn:hover {
+    box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65) !important;
+  }
 </style>
 
 <!-- Lead Generation Popup Modal -->
 <?php require_once __DIR__ . '/lead-popup.php'; ?>
-<script src="<?= getAssetUrl('assets/js/lead-popup.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/lead-popup.js') ?>"></script>
+<script
+  src="<?= getAssetUrl('assets/js/lead-popup.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/lead-popup.js') ?>"></script>
 
 <!-- Core Vanilla JavaScript -->
 <script src="<?= getAssetUrl('assets/js/main.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
-<script src="<?= getAssetUrl('assets/js/diagnostic-calculator.js') ?>" ></script>
-<script src="<?= getAssetUrl('assets/js/form-handler.js') ?>" ></script>
-<script src="<?= getAssetUrl('assets/js/services-interactive.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/services-interactive.js') ?>"></script>
+<script src="<?= getAssetUrl('assets/js/diagnostic-calculator.js') ?>"></script>
+<script src="<?= getAssetUrl('assets/js/form-handler.js') ?>"></script>
+<script
+  src="<?= getAssetUrl('assets/js/services-interactive.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/services-interactive.js') ?>"></script>
 </body>
+
 </html>

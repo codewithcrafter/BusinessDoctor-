@@ -1,31 +1,31 @@
 {
-    "last_sync_timestamp": "2026-11-18 16:34:24",
-    "last_sync_iso": "2026-11-18T16:34:24+00:00",
+    "last_sync_timestamp": "2026-12-01 06:59:36",
+    "last_sync_iso": "2026-12-01T06:59:36+00:00",
     "trigger_reason": "Second Regeneration Idempotency Verification",
     "status": "success",
-    "duration_ms": 226.53,
+    "duration_ms": 14.52,
     "errors": [],
     "metrics": {
-        "static_pages": 7,
+        "static_pages": 6,
         "services": 10,
         "case_studies": 3,
         "insights": 4,
-        "total_urls_in_sitemap": 24,
-        "total_md_files": 23
+        "total_urls_in_sitemap": 23,
+        "total_md_files": 22
     },
     "files": {
         "sitemap_xml": {
             "path": "sitemap.xml",
-            "size_bytes": 4721,
+            "size_bytes": 4553,
             "status": "written"
         },
         "llms_txt": {
             "path": "llms.txt",
-            "size_bytes": 8598,
-            "status": "written"
+            "size_bytes": 6093,
+            "status": "custom preserved"
         },
         "md_files": {
-            "count_written": 23,
+            "count_written": 22,
             "count_purged": 0,
             "status": "synchronized"
         }

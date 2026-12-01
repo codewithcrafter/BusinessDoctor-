@@ -1,14 +1,23 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /uploads/
+
+# Block internal, admin, API, backup, test, and database directories
 Disallow: /admin/
 Disallow: /api/
+Disallow: /backups/
 Disallow: /database/
 Disallow: /includes/
 Disallow: /scratch/
+Disallow: /tests/
 
-# Sitemap
+# Prevent crawl bloat on internal search queries while keeping indexable category/service pages open
+Disallow: /*?search=
+Disallow: /*&search=
+
+# XML Sitemap
 Sitemap: https://demo.businesdoctor.com/sitemap.xml
 
-# LLM & AI Discovery Files
+# AI & LLM Discovery Manifest
 # LLMs: https://demo.businesdoctor.com/llms.txt
-# Markdown Index: https://demo.businesdoctor.com/md

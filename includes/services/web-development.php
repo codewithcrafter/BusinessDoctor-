@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>WEBSITE DEVELOPMENT COMPANY IN DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          Website Development Company in Delhi <br><span class="text-brand">for High-Performance Websites and Enterprise Software</span>
+          Website Development Company in Delhi <span class="text-brand">for High-Performance Websites and Enterprise Software</span>
         </h1>
         <p class="srv-hero-desc">
           Looking for a Website Development Company in Delhi specialising in high-Performance Websites and Enterprise Software? Businessdoctor is a company that designs user friendly, fast corporate websites, client portals and secure web applications for companies in Delhi. We build every website from scratch, not just a template. We use modern technologies like PHP 8+ and JavaScript to make your website fast and smooth. A user-friendly website leads to better Google rankings and more leads.
@@ -60,9 +60,9 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <text x="90" y="24" fill="#8FA3B8" font-family="monospace" font-size="11" font-weight="600">businessdoctor.dev :: enterprise-architecture-runtime</text>
               <rect x="40" y="65" width="520" height="150" rx="10" fill="#030E1A" stroke="#06B5F9" stroke-width="1.5" stroke-opacity="0.4"/>
               <text x="65" y="100" fill="#06B5F9" font-family="monospace" font-size="12" font-weight="bold">// PHP 8+ STRICT ENGINE EXECUTION</text>
-              <path d="M 65 175 L 140 145 L 220 155 L 310 115 L 400 130 L 520 85" stroke="#34D399" stroke-width="3" fill="none"/>
-              <circle cx="520" cy="85" r="5" fill="#34D399"/>
-              <text x="430" y="75" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold">&lt; 0.5s TTFB</text>
+              <path d="M 65 182 L 140 155 L 220 165 L 310 132 L 400 142 L 520 112" stroke="#34D399" stroke-width="3" fill="none"/>
+              <circle cx="520" cy="112" r="5" fill="#34D399"/>
+              <text x="536" y="96" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="end">&lt; 0.5s TTFB</text>
               <rect x="40" y="235" width="250" height="170" rx="8" fill="#0D2644" stroke="#06B5F9" stroke-opacity="0.3"/>
               <text x="60" y="265" fill="#06B5F9" font-family="monospace" font-size="11" font-weight="bold">// LIGHTHOUSE AUDIT</text>
               <text x="60" y="305" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="900">95 - 100</text>
@@ -701,10 +701,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Technical Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

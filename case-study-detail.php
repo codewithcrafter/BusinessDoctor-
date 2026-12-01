@@ -102,7 +102,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <!-- Header Hero -->
 <section class="section hero-enterprise" style="padding-top: 5rem; padding-bottom: 3.5rem;">
-  <div class="container" style="max-width: 960px;">
+  <div class="container" style="max-width: 1200px;">
     <!-- Breadcrumb & Badges -->
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
@@ -174,12 +174,14 @@ require_once __DIR__ . '/includes/header.php';
 
 <!-- Deep Dive Case Body -->
 <section class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-slate-200); border-bottom: 1px solid var(--color-slate-200);">
-  <div class="container" style="max-width: 920px;">
-    
-    <!-- Hero Cover Image Exhibit -->
+  <div class="container" style="max-width: 1200px;">
+    <div class="blog-detail-grid">
+      <!-- Main Case Study Column (Left) -->
+      <article class="blog-main-content">
+        <!-- Hero Cover Image Exhibit -->
     <figure style="margin: 0 0 3.5rem 0;">
       <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-slate-200); box-shadow: var(--shadow-md); background: #071224;">
-        <img src="<?= getAssetUrl($caseCover) ?>" alt="<?= e($case['cover_image_alt'] ?: $case['title']) ?>" width="1280" height="720" style="width: 100%; max-height: 520px; object-fit: cover; display: block; aspect-ratio: 16 / 9;">
+        <img src="<?= getAssetUrl($caseCover) ?>" alt="<?= e($case['cover_image_alt'] ?: $case['title']) ?>" width="1280" height="720" style="width: 100%; height: auto; object-fit: contain; display: block; aspect-ratio: 16 / 9;">
       </div>
       <figcaption style="margin-top: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-muted); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
         <span><?= e($case['cover_image_alt'] ?: $case['title']) ?></span>
@@ -234,9 +236,6 @@ require_once __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <!-- Dynamic Table of Contents -->
-    <nav id="page-toc-card" class="page-toc-card" style="display: none;" aria-label="Table of Contents"></nav>
-
     <!-- Case Study Content Stream -->
     <div class="case-study-article-body">
       <!-- 01 // OVERVIEW & CHALLENGE -->
@@ -275,7 +274,7 @@ require_once __DIR__ . '/includes/header.php';
       </h2>
       <figure style="margin: 0;">
         <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-slate-200); box-shadow: var(--shadow-md); background: #071224;">
-          <img src="<?= getAssetUrl($spec['supp_src']) ?>" alt="<?= e($spec['supp_alt']) ?>" width="1280" height="720" style="width: 100%; max-height: 500px; object-fit: cover; display: block; aspect-ratio: 16 / 9;">
+          <img src="<?= getAssetUrl($spec['supp_src']) ?>" alt="<?= e($spec['supp_alt']) ?>" width="1280" height="720" style="width: 100%; height: auto; object-fit: contain; display: block; aspect-ratio: 16 / 9;">
         </div>
         <figcaption style="margin-top: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-muted); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
           <span><?= e($spec['supp_caption']) ?></span>
@@ -356,7 +355,7 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Executive Quote -->
     <?php if (!empty($case['quote_text'])): ?>
-      <div class="card" style="padding: 2.25rem 2.5rem; margin-bottom: 3.5rem; border-left: 4px solid #06B5F9; background: var(--color-card-bg);">
+      <div class="card" style="padding: 2.25rem 2.5rem; margin-bottom: 1.5rem; border-left: 4px solid #06B5F9; background: var(--color-card-bg);">
         <p style="font-size: 1.15rem; font-style: italic; color: var(--color-text); line-height: 1.7; margin-bottom: 1rem;">
           &ldquo;<?= e($case['quote_text']) ?>&rdquo;
         </p>
@@ -365,6 +364,15 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </div>
     <?php endif; ?>
+      </article>
+
+      <?php
+        $sidebarSource = 'case_study_detail_sidebar';
+        $sidebarSourceUrl = $canonicalUrl;
+        $sidebarDesc = 'Discuss a similar architecture or growth roadmap tailored to your business goals.';
+        require __DIR__ . '/includes/partials/editorial-sidebar.php';
+      ?>
+    </div>
 
     <!-- Related Case Studies -->
     <?php if (!empty($relatedCases)): ?>
@@ -416,10 +424,7 @@ require_once __DIR__ . '/includes/header.php';
           Partner directly with our senior digital strategists and technical architects. We will conduct an end-to-end diagnostic audit of your systems.
         </p>
         <div class="closing-cta-buttons">
-          <a href="<?= appUrl('audit') ?>" class="btn btn-accent btn-lg">
-            <span>Request Diagnostic Audit</span>
-          </a>
-          <a href="<?= appUrl('contact') ?>" class="btn btn-outline-gold btn-lg">
+          <a href="<?= appUrl('contact') ?>" class="btn btn-accent btn-lg">
             <span>Schedule Discovery Session</span>
           </a>
         </div>

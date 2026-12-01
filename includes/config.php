@@ -108,7 +108,7 @@ if (!empty($envAppUrl) && !($isLocalHost && str_contains($envAppUrl, 'demo.busin
     if ($host === 'demo.businesdoctor.com') {
         $protocol = 'https://';
     }
-    if (php_sapi_name() === 'cli') {
+    if (in_array(php_sapi_name(), ['cli', 'cli-server'], true)) {
         $basePath = '';
     } else {
         $scriptDir = dirname($_SERVER['SCRIPT_NAME'] ?? '');

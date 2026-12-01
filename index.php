@@ -2081,8 +2081,8 @@ require_once __DIR__ . '/includes/header.php';
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </a>
-          <a href="/audit" class="btn btn-outline-gold btn-lg">
-            <span>Request Free Digital Audit</span>
+          <a href="/services" class="btn btn-outline-gold btn-lg">
+            <span>Explore Our Services</span>
           </a>
         </div>
       </div>

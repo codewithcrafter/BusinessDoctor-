@@ -62,14 +62,6 @@ class SeoSyncEngine
                 'description' => 'Targeted growth solutions for businesses in Delhi NCR: SMO, Google Business Profile Management, PPC / Paid Ads, Ecommerce Management, Graphic Design, SEO, Social Media Marketing, Product Photography, Video Editing, and Web Development.'
             ],
             [
-                'loc' => '/audit',
-                'file' => 'audit.php',
-                'priority' => '0.9',
-                'changefreq' => 'weekly',
-                'title' => 'Free Digital Architecture Audit & Project Scope',
-                'description' => 'Diagnostic assessment tool to benchmark technical infrastructure, security posture, conversion leaks, and growth bottlenecks.'
-            ],
-            [
                 'loc' => '/case-studies',
                 'file' => 'case-studies.php',
                 'priority' => '0.8',
@@ -110,6 +102,16 @@ class SeoSyncEngine
     public static function getActiveServices(bool $refresh = false): array
     {
         return getPracticeAreas($refresh);
+    }
+
+    /**
+     * Resolve canonical SEO URL slug for a service (e.g. seo -> seo-services-in-delhi, ppc-paid-ads -> ppc-company-in-delhi)
+     */
+    public static function getCanonicalServiceSlug(string $slug): string
+    {
+        $path = (string)parse_url(getServiceUrl($slug), PHP_URL_PATH);
+        $canonical = basename(trim($path, '/'));
+        return $canonical !== '' ? $canonical : $slug;
     }
 
     /**
@@ -267,7 +269,6 @@ class SeoSyncEngine
         $lines[] = "- [BusinesDoctor Homepage]({$baseUrl}/): Primary enterprise portal outlining technology capabilities, client transformations, and strategic consulting frameworks.";
         $lines[] = "- [About BusinesDoctor]({$baseUrl}/about): Digital marketing practice methodology, engineering principles, and core consulting values.";
         $lines[] = "- [Contact Us]({$baseUrl}/contact): Direct communication channels, enterprise project scoping, consultation requests, and verified headquarters address.";
-        $lines[] = "- [Digital Architecture Audit]({$baseUrl}/audit): Complimentary diagnostic benchmarking technical bottlenecks, Core Web Vitals, conversion leaks, and infrastructure readiness.";
         $lines[] = "";
         $lines[] = "## Published Editorial & Insights";
         if (empty($insights)) {
@@ -634,7 +635,8 @@ class SeoSyncEngine
         $consultationUrl = $baseUrl . '/contact?service=' . urlencode($serviceName);
         $canonicalUrl = getServiceUrl($slug);
         $cleanMdUrl = getMarkdownUrl($canonicalUrl);
-        $mdUrl = $baseUrl . '/md/services/' . urlencode($slug) . '.md';
+        $canonicalSlug = self::getCanonicalServiceSlug($slug);
+        $mdUrl = $baseUrl . '/md/services/' . urlencode($canonicalSlug) . '.md';
 
         $bodyMd = '';
         if (file_exists($file)) {
@@ -767,7 +769,6 @@ Business Doctors is a trusted digital marketing company in Delhi. Our vision is 
 ## Elevate Your Digital Capabilities
 Schedule an introductory discovery call with our tech leads to discuss your web development, digital marketing, or branding requirements.
 - **Direct Consultation**: [Schedule a Project Consultation]({$baseUrl}/contact)
-- **Complimentary Diagnostic**: [Request Free Digital Audit]({$baseUrl}/audit)
 - **Practice Hub**: [Explore IT Services & Practice Areas]({$baseUrl}/services)
 
 ---
@@ -944,9 +945,10 @@ MD;
                     $tagline = $s['tagline'] ?? '';
                     $summary = $s['summary'] ?? '';
                     $description = $s['description'] ?? '';
-                    $webUrl = "{$baseUrl}/service/{$slug}";
-                    $cleanMdUrl = "{$baseUrl}/service/{$slug}.md";
-                    $centralMdUrl = "{$baseUrl}/md/services/{$slug}.md";
+                    $canonicalSlug = self::getCanonicalServiceSlug($slug);
+                    $webUrl = getServiceUrl($slug);
+                    $cleanMdUrl = getMarkdownUrl($webUrl);
+                    $centralMdUrl = "{$baseUrl}/md/services/{$canonicalSlug}.md";
                     $consultUrl = "{$baseUrl}/contact?service=" . urlencode($name);
 
                     $sLines[] = "### Discipline // {$num}: {$name}";
@@ -988,7 +990,7 @@ MD;
                 $sLines[] = "## Need a Custom IT or Marketing Solution?";
                 $sLines[] = "Every enterprise challenge is unique. We configure bespoke multi-disciplinary teams tailored to your specific technical architecture, growth bottlenecks, and commercial objectives.";
                 $sLines[] = "- [Schedule Project Consultation]({$baseUrl}/contact)";
-                $sLines[] = "- [Request Free Digital Audit]({$baseUrl}/audit)";
+                $sLines[] = "- [Request Project Consultation]({$baseUrl}/contact)";
                 $sLines[] = "";
                 $sLines[] = "---";
                 $sLines[] = "*Delivered by [BusinessDoctor]({$baseUrl}) Technology Practice.*";
@@ -1251,8 +1253,8 @@ We deploy battle-tested enterprise technologies:
 ---
 
 ## 10 // Engineering Architecture & Digital Growth Analysis
-Unsure why your website is slow, or why your ad spend isn't producing adequate ROAS? Submit your domain for a complimentary 24-hour diagnostic audit covering server latency, Core Web Vitals, and conversion funnel friction.
-- [Request Free Digital Audit]({$baseUrl}/audit)
+Unsure why your website is slow, or why your ad spend isn't producing adequate ROAS? Connect with our senior technical team to review server latency, Core Web Vitals, and conversion funnel friction.
+- [Schedule Consultation]({$baseUrl}/contact)
 
 ---
 
@@ -1274,7 +1276,6 @@ The amount of time that it takes to deliver results will depend on your goals. P
 
 ## 12 // Ready to Move Your Business Beyond Limitations?
 - **Schedule Discovery Consultation**: [Contact Practice Leads]({$baseUrl}/contact)
-- **Complimentary Diagnostic**: [Request Free Digital Audit]({$baseUrl}/audit)
 - **Review Service Disciplines**: [Explore All Practices]({$baseUrl}/services)
 
 ---
@@ -1317,7 +1318,6 @@ MD;
         $lines[] = "- [Firm Profile & Practice]({$baseUrl}/md/about.md) ([Clean URL]({$baseUrl}/about.md) | [Web Page]({$baseUrl}/about)): Digital marketing practice and engineering ethos.";
         $lines[] = "- [Services Overview Hub]({$baseUrl}/md/services.md) ([Clean URL]({$baseUrl}/services.md) | [Web Page]({$baseUrl}/services)): Multi-disciplinary capability catalog.";
         $lines[] = "- [Executive Advisory & Inquiries]({$baseUrl}/md/contact.md) ([Clean URL]({$baseUrl}/contact.md) | [Web Page]({$baseUrl}/contact)): Direct engagement and consulting channels.";
-        $lines[] = "- [Digital Diagnostic Audit Framework]({$baseUrl}/md/audit.md) ([Clean URL]({$baseUrl}/audit.md) | [Web Page]({$baseUrl}/audit)): Benchmarking performance, security, and CAC.";
         $lines[] = "- [Technical Blog & Perspectives Catalog]({$baseUrl}/md/insights.md) ([Clean URL]({$baseUrl}/blog.md) | [Web Page]({$baseUrl}/blog)): Index of published technical essays.";
         $lines[] = "- [Enterprise Case Studies Catalog]({$baseUrl}/md/case-studies.md) ([Clean URL]({$baseUrl}/case-studies.md) | [Web Page]({$baseUrl}/case-studies)): Index of verified client turnarounds.";
         $lines[] = "";
@@ -1328,9 +1328,10 @@ MD;
         foreach ($services as $slug => $s) {
             $name = $s['name'];
             $tag = rtrim(strip_tags($s['tagline'] ?? $s['summary']), '.');
+            $canonicalSlug = self::getCanonicalServiceSlug($slug);
             $webUrl = getServiceUrl($slug);
             $cleanUrl = getMarkdownUrl($webUrl);
-            $repoUrl = "{$baseUrl}/md/services/{$slug}.md";
+            $repoUrl = "{$baseUrl}/md/services/{$canonicalSlug}.md";
             $lines[] = "- [{$name}]({$repoUrl}) ([Clean URL]({$cleanUrl}) | [Web Page]({$webUrl})): {$tag}.";
         }
         $lines[] = "";
@@ -1474,9 +1475,14 @@ MD;
         if (file_exists($rootHomeMd)) {
             @unlink($rootHomeMd);
         }
+        $auditMdPath = $mdBaseDir . '/audit.md';
+        if (file_exists($auditMdPath)) {
+            @unlink($auditMdPath);
+            $purged[] = 'md/audit.md';
+        }
 
-        // Static Pages & Section Catalogs (home.md excluded per user directive)
-        $staticDocs = ['about', 'contact', 'audit', 'services', 'insights', 'case-studies'];
+        // Static Pages & Section Catalogs (home.md and retired audit.md excluded)
+        $staticDocs = ['about', 'contact', 'services', 'insights', 'case-studies'];
         foreach ($staticDocs as $doc) {
             $rel = "md/{$doc}.md";
             if (self::isCustomMarkdown($rel)) {
@@ -1494,13 +1500,14 @@ MD;
         $services = self::getActiveServices();
         $validServiceSlugs = [];
         foreach ($services as $slug => $s) {
-            $validServiceSlugs[] = $slug;
-            $rel = "md/services/{$slug}.md";
-            if (self::isCustomMarkdown($rel)) {
+            $canonicalSlug = self::getCanonicalServiceSlug($slug);
+            $validServiceSlugs[] = $canonicalSlug;
+            $rel = "md/services/{$canonicalSlug}.md";
+            if (self::isCustomMarkdown($rel) || self::isCustomMarkdown("md/services/{$slug}.md")) {
                 $written[] = "{$rel} (custom preserved)";
                 continue;
             }
-            $path = $servicesDir . "/{$slug}.md";
+            $path = $servicesDir . "/{$canonicalSlug}.md";
             $content = self::generateServiceMarkdown($slug, $s);
             if (self::writeFileAtomic($path, $content)) {
                 $written[] = $rel;
@@ -1592,6 +1599,7 @@ MD;
         ];
 
         foreach ($services as $slug => $s) {
+            $canonicalSlug = self::getCanonicalServiceSlug($slug);
             $webUrl = getServiceUrl($slug);
             $cleanMd = getMarkdownUrl($webUrl);
             $map['services'][$slug] = [
@@ -1601,7 +1609,7 @@ MD;
                 'name' => $s['name'],
                 'public_web_url' => $webUrl,
                 'clean_md_url' => $cleanMd,
-                'repo_md_path' => "md/services/{$slug}.md",
+                'repo_md_path' => "md/services/{$canonicalSlug}.md",
                 'generator' => 'SeoSyncEngine::generateServiceMarkdown',
                 'manifests' => ['sitemap.xml', 'llms.txt', 'md/services.md'],
                 'schemas' => ['Service', 'BreadcrumbList', 'Organization'],
@@ -1784,17 +1792,25 @@ MD;
             $errors[] = 'sitemap.xml generation error: ' . $e->getMessage();
         }
 
-        // 2. Generate & Write llms.txt
+        // 2. Generate & Write llms.txt (preserve if locked as custom in .custom_markdown.json)
         try {
-            $llmsTxtContent = self::generateLlmsTxt();
-            if (self::writeFileAtomic($llmsTxtPath, $llmsTxtContent)) {
+            if (self::isCustomMarkdown('llms.txt') && file_exists($llmsTxtPath)) {
                 $filesWritten['llms_txt'] = [
                     'path' => 'llms.txt',
-                    'size_bytes' => strlen($llmsTxtContent),
-                    'status' => 'written'
+                    'size_bytes' => filesize($llmsTxtPath) ?: 0,
+                    'status' => 'custom preserved'
                 ];
             } else {
-                $errors[] = 'Failed to write llms.txt';
+                $llmsTxtContent = self::generateLlmsTxt();
+                if (self::writeFileAtomic($llmsTxtPath, $llmsTxtContent)) {
+                    $filesWritten['llms_txt'] = [
+                        'path' => 'llms.txt',
+                        'size_bytes' => strlen($llmsTxtContent),
+                        'status' => 'written'
+                    ];
+                } else {
+                    $errors[] = 'Failed to write llms.txt';
+                }
             }
         } catch (Throwable $e) {
             $errors[] = 'llms.txt generation error: ' . $e->getMessage();

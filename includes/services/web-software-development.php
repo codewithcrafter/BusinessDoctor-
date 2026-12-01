@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>HIGH-PERFORMANCE WEB &amp; SOFTWARE ENGINEERING</span>
         </div>
         <h1 class="srv-hero-title">
-          Engineering High-Performance <br><span class="text-brand">Web Applications &amp; Enterprise Software</span>
+          Engineering High-Performance <span class="text-brand">Web Applications &amp; Enterprise Software</span>
         </h1>
         <p class="srv-hero-desc">
           We architect lightning-fast corporate websites, mission-critical web applications, client portals, and secure database backends engineered with clean PHP 8+, modern JavaScript, and sub-second Core Web Vitals.
@@ -1045,10 +1045,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">

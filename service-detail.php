@@ -137,7 +137,7 @@ if (file_exists($servicePartial)) {
       <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem;">
         <span class="eyebrow-badge" style="margin-bottom: 0;"><?= e($practice['tagline']) ?></span>
       </div>
-      <h1 class="hero-headline-oversized" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem); margin-bottom: 1.25rem;">
+      <h1 class="hero-headline-oversized" style="font-size: clamp(1.85rem, 2.75vw, 2.75rem); line-height: 1.18; margin-bottom: 1.15rem; text-wrap: balance;">
         <?= e($practice['name']) ?>
       </h1>
       <p class="hero-lead-text"><?= e($practice['description']) ?></p>
@@ -149,9 +149,6 @@ if (file_exists($servicePartial)) {
             <line x1="5" y1="12" x2="19" y2="12"/>
             <polyline points="12 5 19 12 12 19"/>
           </svg>
-        </a>
-        <a href="<?= appUrl('audit') ?>" class="btn btn-secondary btn-lg">
-          <span>Run Digital Architecture Audit</span>
         </a>
       </div>
     </div>

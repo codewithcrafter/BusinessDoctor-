@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>VIDEO EDITING COMPANY IN DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          Video Editing Company in Delhi <br><span class="text-brand">for High-Impact Brand and Ad Videos</span>
+          Video Editing Company in Delhi <span class="text-brand">for High-Impact Brand and Ad Videos</span>
         </h1>
         <p class="srv-hero-desc">
           Get the footage but no time to edit it? BusinessDoctor is a video editing company in Delhi that turns raw clips into clean, sharp videos for your ads, reels, products and brand. Send your files, tell us the goal, and get a video ready to post.
@@ -820,10 +820,6 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">
                 <span>Get a Free Consultation</span>
                 <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="<?= appUrl('audit') ?>" class="btn-srv-secondary btn-srv-lg">
-                <span>Request Digital Audit</span>
-                <svg class="btn-srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </a>
             </div>
             <div class="srv-cta-contact-meta" style="justify-content: flex-start; border-top: 1px solid rgba(6, 181, 249, 0.15); padding-top: 1.5rem;">
