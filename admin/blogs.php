@@ -275,28 +275,28 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   <?php else: ?>
     <style>
-      .adm-blogs-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .adm-blogs-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+      .adm-blogs-table-wrap { width: 100%; }
+      .adm-blogs-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
       .adm-blogs-table th {
-        padding: 0.85rem 1rem;
-        font-size: 0.72rem;
+        padding: 0.75rem 0.75rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: var(--adm-text-dim);
         text-align: left;
         border-bottom: 1px solid var(--adm-border);
-        white-space: nowrap;
       }
       .adm-blogs-table td {
-        padding: 0.75rem 1rem;
+        padding: 0.75rem 0.75rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         vertical-align: middle;
+        word-wrap: break-word;
       }
       .adm-blogs-table tbody tr { transition: background-color 0.15s ease; }
       .adm-blogs-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
-      .adm-blog-article-cell { display: flex; gap: 0.85rem; align-items: flex-start; min-width: 320px; }
+      .adm-blog-article-cell { display: flex; gap: 0.75rem; align-items: flex-start; min-width: 0; }
       .adm-blog-thumb {
-        width: 56px; height: 40px; border-radius: 6px; overflow: hidden;
+        width: 52px; height: 38px; border-radius: 6px; overflow: hidden;
         background: #07172C; border: 1px solid var(--adm-border);
         flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       }
@@ -304,57 +304,50 @@ require_once __DIR__ . '/includes/header.php';
       .adm-blog-thumb-fallback {
         width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
         background: rgba(6, 181, 249, 0.08); color: var(--adm-teal);
-        font-family: var(--adm-font-mono); font-size: 0.68rem; font-weight: 700;
+        font-family: var(--adm-font-mono); font-size: 0.65rem; font-weight: 700;
       }
-      .adm-blog-title-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.25rem; }
+      .adm-blog-title-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.25rem; }
       .adm-blog-title-link {
-        color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 0.92rem; line-height: 1.35;
+        color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 0.9rem; line-height: 1.35;
       }
       .adm-blog-title-link:hover { color: var(--adm-teal); }
-      .adm-blog-meta-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; font-size: 0.72rem; }
+      .adm-blog-meta-row { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; font-size: 0.7rem; }
       .adm-blog-slug-pill {
-        font-family: var(--adm-font-mono); font-size: 0.7rem; color: #94A3B8; text-decoration: none;
-        background: rgba(255,255,255,0.04); padding: 0.1rem 0.4rem; border-radius: 4px;
-        border: 1px solid rgba(255,255,255,0.06); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-family: var(--adm-font-mono); font-size: 0.68rem; color: #94A3B8; text-decoration: none;
+        background: rgba(255,255,255,0.04); padding: 0.1rem 0.35rem; border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.06); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
       .adm-blog-md-pill {
-        font-family: var(--adm-font-mono); font-size: 0.68rem; color: var(--adm-teal); text-decoration: none;
-        background: rgba(6, 181, 249, 0.08); padding: 0.1rem 0.4rem; border-radius: 4px;
-        border: 1px solid rgba(6, 181, 249, 0.2);
+        font-family: var(--adm-font-mono); font-size: 0.66rem; color: var(--adm-teal); text-decoration: none;
+        background: rgba(6, 181, 249, 0.08); padding: 0.1rem 0.35rem; border-radius: 4px;
+        border: 1px solid rgba(6, 181, 249, 0.2); flex-shrink: 0;
       }
-      .adm-blog-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.35rem; }
-      .adm-blog-tag {
-        font-family: var(--adm-font-mono); font-size: 0.66rem; color: #38BDF8;
-        background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
-        border-radius: 3px; padding: 0.08rem 0.38rem; white-space: nowrap;
-      }
-      .adm-blog-actions { display: inline-flex; gap: 0.4rem; align-items: center; justify-content: flex-end; flex-wrap: nowrap; }
+      .adm-blog-actions { display: flex; gap: 0.35rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 
-      @media (max-width: 768px) {
+      @media (max-width: 900px) {
         .adm-blogs-table thead { display: none; }
         .adm-blogs-table, .adm-blogs-table tbody, .adm-blogs-table tr, .adm-blogs-table td {
           display: block; width: 100%;
         }
         .adm-blogs-table tbody tr {
-          padding: 1rem; border-bottom: 1px solid var(--adm-border);
+          padding: 0.9rem; border-bottom: 1px solid var(--adm-border);
         }
         .adm-blogs-table td {
-          padding: 0.35rem 0; border: none; text-align: left !important;
+          padding: 0.3rem 0; border: none; text-align: left !important;
         }
-        .adm-blog-article-cell { min-width: 0; }
-        .adm-blog-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; margin-top: 0.5rem; }
+        .adm-blog-actions { width: 100%; justify-content: flex-start; margin-top: 0.45rem; }
       }
     </style>
     <div class="admin-table-wrapper adm-blogs-table-wrap" style="border: none; margin: 0; background: transparent;">
       <table class="admin-table adm-blogs-table">
         <thead>
           <tr>
-            <th>ARTICLE &amp; SLUG</th>
-            <th>CATEGORY</th>
-            <th>AUTHOR &amp; METADATA</th>
-            <th style="text-align: center;">STATUS</th>
-            <th style="text-align: center;">PUBLISHED</th>
-            <th style="text-align: right;">ACTIONS</th>
+            <th style="width: 34%;">ARTICLE &amp; SLUG</th>
+            <th style="width: 14%;">CATEGORY</th>
+            <th style="width: 15%;">AUTHOR &amp; METADATA</th>
+            <th style="width: 11%; text-align: center;">STATUS</th>
+            <th style="width: 10%; text-align: center;">PUBLISHED</th>
+            <th style="width: 16%; text-align: right;">ACTIONS</th>
           </tr>
         </thead>
         <tbody>
@@ -399,15 +392,6 @@ require_once __DIR__ . '/includes/header.php';
                         .md ↗
                       </a>
                     </div>
-                    <?php if (!empty($b['tags'])): 
-                      $bTags = array_slice(array_filter(array_map('trim', explode(',', (string)$b['tags']))), 0, 4);
-                    ?>
-                      <div class="adm-blog-tags">
-                        <?php foreach ($bTags as $bt): ?>
-                          <span class="adm-blog-tag">#<?= e($bt) ?></span>
-                        <?php endforeach; ?>
-                      </div>
-                    <?php endif; ?>
                   </div>
                 </div>
               </td>

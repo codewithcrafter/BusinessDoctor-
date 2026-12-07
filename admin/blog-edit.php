@@ -83,14 +83,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Validate Custom JSON-LD if Option B selected
-        if ($schemaMode === 'custom' && $customSchemaJson !== '') {
-            $decodedCustom = json_decode($customSchemaJson, true);
-            if ($decodedCustom === null && json_last_error() !== JSON_ERROR_NONE) {
-                $errors[] = 'Invalid Custom JSON-LD Schema: ' . json_last_error_msg();
-            } elseif (!is_array($decodedCustom)) {
-                $errors[] = 'Custom JSON-LD Schema must be a valid JSON Object or Array.';
+        if ($schemaMode === 'custom') {
+            if ($customSchemaJson === '') {
+                $errors[] = 'Custom JSON-LD Schema cannot be empty when Option B is selected.';
             } else {
-                $customSchemaJson = json_encode($decodedCustom, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                $decodedCustom = json_decode($customSchemaJson, true);
+                if ($decodedCustom === null && json_last_error() !== JSON_ERROR_NONE) {
+                    $errors[] = 'Invalid Custom JSON-LD Schema: ' . json_last_error_msg();
+                } elseif (!is_array($decodedCustom) || empty($decodedCustom)) {
+                    $errors[] = 'Custom JSON-LD Schema must be a non-empty JSON Object or Array.';
+                } else {
+                    $hasTypeOrGraph = isset($decodedCustom['@type']) || isset($decodedCustom['@graph']) || (isset($decodedCustom[0]) && is_array($decodedCustom[0]) && isset($decodedCustom[0]['@type']));
+                    if (!$hasTypeOrGraph) {
+                        $errors[] = 'Custom JSON-LD Schema must include a valid "@type" or "@graph" property.';
+                    } else {
+                        $customSchemaJson = json_encode($decodedCustom, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                    }
+                }
             }
         }
 

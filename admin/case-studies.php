@@ -273,16 +273,48 @@ require_once __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
   <?php else: ?>
-    <div class="admin-table-wrapper" style="border: none; margin: 0; background: transparent;">
-      <table class="admin-table" style="width: 100%; border-collapse: collapse;">
+    <style>
+      .adm-cs-table-wrap { width: 100%; }
+      .adm-cs-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .adm-cs-table th {
+        padding: 0.75rem 0.75rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--adm-text-dim);
+        text-align: left;
+        border-bottom: 1px solid var(--adm-border);
+      }
+      .adm-cs-table td {
+        padding: 0.75rem 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        vertical-align: middle;
+        word-wrap: break-word;
+      }
+      .adm-cs-table tbody tr { transition: background-color 0.15s ease; }
+      .adm-cs-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+      @media (max-width: 900px) {
+        .adm-cs-table thead { display: none; }
+        .adm-cs-table, .adm-cs-table tbody, .adm-cs-table tr, .adm-cs-table td {
+          display: block; width: 100%;
+        }
+        .adm-cs-table tbody tr {
+          padding: 0.9rem; border-bottom: 1px solid var(--adm-border);
+        }
+        .adm-cs-table td {
+          padding: 0.3rem 0 !important; border: none; text-align: left !important;
+        }
+      }
+    </style>
+    <div class="admin-table-wrapper adm-cs-table-wrap" style="border: none; margin: 0; background: transparent;">
+      <table class="admin-table adm-cs-table">
         <thead>
-          <tr style="border-bottom: 1px solid var(--adm-border);">
-            <th style="width: 34%; padding: 1rem 1.25rem;">CASE STUDY &amp; CLIENT</th>
-            <th style="width: 18%; padding: 1rem 1rem;">INDUSTRY &amp; PRACTICE</th>
-            <th style="width: 16%; padding: 1rem 1rem;">VERIFIED IMPACT METRIC</th>
-            <th style="width: 8%; padding: 1rem 0.75rem; text-align: center;">STATUS</th>
-            <th style="width: 8%; padding: 1rem 0.75rem; text-align: center;">FEATURED</th>
-            <th style="width: 16%; padding: 1rem 1.25rem; text-align: right;">ACTIONS</th>
+          <tr>
+            <th style="width: 40%;">CASE STUDY &amp; CLIENT</th>
+            <th style="width: 20%;">INDUSTRY &amp; PRACTICE</th>
+            <th style="width: 12%; text-align: center;">STATUS</th>
+            <th style="width: 10%; text-align: center;">FEATURED</th>
+            <th style="width: 18%; text-align: right;">ACTIONS</th>
           </tr>
         </thead>
         <tbody>
@@ -338,17 +370,6 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
               </td>
 
-              <!-- Verified Impact Metric Column -->
-              <td style="padding: 1rem 1rem;">
-                <div style="font-family: var(--adm-font-mono); font-size: 0.88rem; font-weight: 800; color: #34D399; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 0.35rem;">
-                  <span style="width: 6px; height: 6px; border-radius: 50%; background: #34D399; display: inline-block;"></span>
-                  <span><?= e($c['outcome_metric']) ?></span>
-                </div>
-                <div style="font-size: 0.74rem; color: var(--adm-text-muted); margin-top: 0.25rem;">
-                  <?= e($c['metric_label'] ?: 'Audited Performance Outcome') ?>
-                </div>
-              </td>
-
               <!-- Status Column -->
               <td style="padding: 1rem 0.75rem; text-align: center;">
                 <?php if ($c['status'] === 'published'): ?>
@@ -381,8 +402,8 @@ require_once __DIR__ . '/includes/header.php';
               </td>
 
               <!-- Actions Column -->
-              <td style="padding: 1rem 1.25rem; text-align: right; white-space: nowrap;">
-                <div style="display: inline-flex; gap: 0.45rem; align-items: center; justify-content: flex-end;">
+              <td style="text-align: right;">
+                <div style="display: flex; gap: 0.35rem; align-items: center; justify-content: flex-end; flex-wrap: wrap;">
                   <?php if (!$viewTrash): ?>
                     <!-- Live Link -->
                     <a href="<?= $cleanUrl ?>" target="_blank" rel="noopener" class="btn-adm btn-adm-secondary btn-adm-sm" style="padding: 0.35rem 0.6rem; font-size: 0.78rem;" title="View public case study on live website">

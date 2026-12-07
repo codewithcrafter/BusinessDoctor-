@@ -149,81 +149,81 @@ function extractFaqsFromContent(string $html): array
         return $faqs;
     }
 
-    // Pattern 1: BusinessDoctor Structured FAQ items (e.g. srv-faq-question or srv-faq-question-text and srv-faq-content)
-    if (preg_match_all('/class=["\'][^"\']*(?:srv-faq-question|faq-question)[^"\']*["\'][^>]*>(.*?)<\/(?:span|h[2-6]|div|button)>[\s\S]*?class=["\'][^"\']*(?:srv-faq-content|faq-answer)[^"\']*["\'][^>]*>([\s\S]*?)<\/div>/i', $html, $matches, PREG_SET_ORDER)) {
-        foreach ($matches as $m) {
-            $q = trim(strip_tags($m[1]));
+    $candidates = [];
+    $addCandidate = static function (string $rawQ, string $rawA, int $offset, bool $stripNumPrefix = false) use (&$candidates): void {
+        $q = html_entity_decode(strip_tags($rawQ), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $q = preg_replace('/\s+/u', ' ', trim($q));
+        if ($stripNumPrefix) {
             $q = preg_replace('/^\d+[\.\)]\s*/', '', $q);
-            $a = trim(strip_tags($m[2]));
-            if (!empty($q) && !empty($a) && mb_strlen($q) > 5 && mb_strlen($a) > 10) {
-                $faqs[] = ['question' => $q, 'answer' => $a];
-            }
+        }
+        $a = html_entity_decode(strip_tags($rawA), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $a = preg_replace('/\s+/u', ' ', trim($a));
+
+        if ($q !== '' && $a !== '' && mb_strlen($q, 'UTF-8') > 5 && mb_strlen($a, 'UTF-8') > 10) {
+            $candidates[] = [
+                'offset' => $offset,
+                'question' => $q,
+                'answer' => $a,
+            ];
+        }
+    };
+
+    // Pattern 1: BusinessDoctor Structured FAQ items (srv-faq-question / faq-question + srv-faq-content / faq-answer)
+    if (preg_match_all('/class=["\'][^"\']*(?:srv-faq-question|faq-question)[^"\']*["\'][^>]*>(.*?)<\/(?:span|h[2-6]|div|button)>[\s\S]*?class=["\'][^"\']*(?:srv-faq-content|faq-answer)[^"\']*["\'][^>]*>([\s\S]*?)<\/div>/i', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[1][0], $m[2][0], (int)$m[0][1], true);
         }
     }
 
     // Pattern 1b: Legacy class="faq-question" and "faq-answer"
-    if (empty($faqs)) {
-        if (preg_match_all('/class=["\'][^"\']*faq-question[^"\']*["\'][^>]*>(.*?)<\/[^>]+>[\s\S]*?class=["\'][^"\']*faq-answer[^"\']*["\'][^>]*>(.*?)<\/[^>]+>/i', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $q = trim(strip_tags($m[1]));
-                $a = trim(strip_tags($m[2]));
-                if (!empty($q) && !empty($a)) {
-                    $faqs[] = ['question' => $q, 'answer' => $a];
-                }
-            }
+    if (preg_match_all('/class=["\'][^"\']*faq-question[^"\']*["\'][^>]*>(.*?)<\/[^>]+>[\s\S]*?class=["\'][^"\']*faq-answer[^"\']*["\'][^>]*>(.*?)<\/[^>]+>/i', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[1][0], $m[2][0], (int)$m[0][1]);
         }
     }
 
-    // Pattern 2: Headings (H2, H3, H4) ending in '?' or containing 'FAQ' followed by a paragraph
-    if (empty($faqs)) {
-        if (preg_match_all('/<(h[2-4])[^>]*>(.*?\?.*?)<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $q = trim(strip_tags($m[2]));
-                $a = trim(strip_tags($m[3]));
-                if (!empty($q) && !empty($a) && mb_strlen($q) > 8 && mb_strlen($a) > 15) {
-                    $faqs[] = ['question' => $q, 'answer' => $a];
-                }
-            }
+    // Pattern 2: Headings (H2, H3, H4) ending in '?' followed by a paragraph
+    if (preg_match_all('/<(h[2-4])[^>]*>(.*?\?.*?)<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[2][0], $m[3][0], (int)$m[0][1]);
         }
     }
 
     // Pattern 3: Definition list FAQ items (<dt>Question?</dt><dd>Answer</dd>)
-    if (empty($faqs)) {
-        if (preg_match_all('/<dt[^>]*>(.*?)<\/dt>\s*<dd[^>]*>(.*?)<\/dd>/is', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $q = trim(strip_tags($m[1]));
-                $a = trim(strip_tags($m[2]));
-                if (!empty($q) && !empty($a)) {
-                    $faqs[] = ['question' => $q, 'answer' => $a];
-                }
-            }
+    if (preg_match_all('/<dt[^>]*>(.*?)<\/dt>\s*<dd[^>]*>(.*?)<\/dd>/is', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[1][0], $m[2][0], (int)$m[0][1]);
         }
     }
 
     // Pattern 4: HTML details/summary FAQs
-    if (empty($faqs)) {
-        if (preg_match_all('/<summary[^>]*>(.*?)<\/summary>\s*(?:<div[^>]*>)?\s*(?:<p[^>]*>)?(.*?)(?:<\/p>)?\s*(?:<\/div>)?\s*<\/details>/is', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $q = trim(strip_tags($m[1]));
-                $a = trim(strip_tags($m[2]));
-                if (!empty($q) && !empty($a)) {
-                    $faqs[] = ['question' => $q, 'answer' => $a];
-                }
-            }
+    if (preg_match_all('/<summary[^>]*>(.*?)<\/summary>\s*(?:<div[^>]*>)?\s*(?:<p[^>]*>)?(.*?)(?:<\/p>)?\s*(?:<\/div>)?\s*<\/details>/is', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[1][0], $m[2][0], (int)$m[0][1]);
         }
     }
 
     // Pattern 5: Markdown headings (## or ### ending in '?' followed by paragraph text)
-    if (empty($faqs)) {
-        if (preg_match_all('/(?:^|\r?\n)#{2,4}\s*([^\r\n#]+\?)\s*(?:\r?\n)+([^#\r\n][^\r\n]*(?:\r?\n(?!#{1,6}\s|\r?\n)[^\r\n]*)*)/', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $q = trim(strip_tags($m[1]));
-                $a = trim(strip_tags($m[2]));
-                if (!empty($q) && !empty($a) && mb_strlen($q) > 8 && mb_strlen($a) > 15) {
-                    $faqs[] = ['question' => $q, 'answer' => $a];
-                }
-            }
+    if (preg_match_all('/(?:^|\r?\n)#{2,4}\s*([^\r\n#]+\?)\s*(?:\r?\n)+([^#\r\n][^\r\n]*(?:\r?\n(?!#{1,6}\s|\r?\n)[^\r\n]*)*)/', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        foreach ($matches as $m) {
+            $addCandidate($m[1][0], $m[2][0], (int)$m[0][1]);
         }
+    }
+
+    // Sort by document offset to preserve original FAQ order, then deduplicate by normalized question
+    usort($candidates, static fn(array $a, array $b): int => $a['offset'] <=> $b['offset']);
+
+    $seen = [];
+    foreach ($candidates as $item) {
+        $normKey = mb_strtolower($item['question'], 'UTF-8');
+        if (isset($seen[$normKey])) {
+            continue;
+        }
+        $seen[$normKey] = true;
+        $faqs[] = [
+            'question' => $item['question'],
+            'answer' => $item['answer'],
+        ];
     }
 
     return $faqs;
