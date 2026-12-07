@@ -254,21 +254,26 @@ require_once __DIR__ . '/includes/header.php';
 <!-- ============================================================
      3. FEATURED CAPABILITIES (ACCENTURE-INSPIRED EXPLORER)
      ============================================================ -->
-<section id="capabilities" class="section">
+<section id="capabilities" class="section capabilities-editorial-section">
   <div class="container">
-    <div class="section-header text-center home-section-header">
-      <div class="eyebrow-badge">
-        <span class="pill-dot"></span>
-        <span>FEATURED CAPABILITIES</span>
+    <div class="cap-editorial-header">
+      <div class="cap-header-left">
+        <div class="eyebrow-badge">
+          <span class="pill-dot"></span>
+          <span>FEATURED CAPABILITIES</span>
+        </div>
+        <h2 class="section-title">
+          Digital Marketing Services in Delhi <span class="text-gradient-pine">Designed to Grow Your Business</span>
+        </h2>
       </div>
-      <h2 class="section-title">
-        Digital Marketing Services in Delhi <span class="text-gradient-pine">Designed to Grow Your Business</span>
-      </h2>
-      <p class="lead">
-        Business Doctor is a full-service digital marketing company in Delhi NCR that provides you with the best digital
-        marketing services, from web development, digital marketing and e-commerce management to cloud solutions. Our
-        team provides you with suitable personalization strategies that help you to grow.
-      </p>
+      <div class="cap-header-right">
+        <span class="cap-header-count">08 CORE DISCIPLINES</span>
+        <p class="lead">
+          Business Doctor is a full-service digital marketing company in Delhi NCR that provides you with the best digital
+          marketing services, from web development, digital marketing and e-commerce management to cloud solutions. Our
+          team provides you with suitable personalization strategies that help you to grow.
+        </p>
+      </div>
     </div>
 
     <?php
@@ -406,117 +411,61 @@ require_once __DIR__ . '/includes/header.php';
     ];
     ?>
 
-    <div class="capabilities-explorer">
-      <!-- Capability Navigation Tabs with Horizontal Scroll Controls -->
-      <div class="capabilities-nav-wrapper">
-        <button type="button" class="cap-nav-arrow cap-nav-prev is-hidden" id="capNavPrev"
-          aria-label="Scroll left to view previous service tabs" title="Previous service tabs" tabindex="0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-
-        <div class="capabilities-nav-bar" id="capabilitiesNavBar" role="tablist" aria-label="Capabilities Navigation">
-          <?php $idx = 0;
-          foreach ($featuredCapabilities as $slug => $p):
-            $idx++; ?>
-            <button type="button" class="cap-tab-btn <?= $idx === 1 ? 'active' : '' ?>"
-              data-target="cap-pane-<?= e($slug) ?>" role="tab" aria-selected="<?= $idx === 1 ? 'true' : 'false' ?>">
-              <span class="cap-tab-num"><?= e($p['number']) ?>.</span>
-              <span><?= e($p['name']) ?></span>
-            </button>
-          <?php endforeach; ?>
-        </div>
-
-        <button type="button" class="cap-nav-arrow cap-nav-next" id="capNavNext"
-          aria-label="Scroll right to view more service tabs" title="More service tabs" tabindex="0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+    <div class="cap-typographic-grid" id="capabilitiesTypographicIndex">
+      <!-- Left: Large Typographic Capability Index -->
+      <div class="cap-typo-list" role="tablist" aria-label="Capabilities Navigation">
+        <?php $idx = 0;
+        foreach ($featuredCapabilities as $slug => $p):
+          $idx++;
+          $isActive = ($idx === 1); ?>
+          <button type="button" class="cap-typo-item <?= $isActive ? 'is-active' : '' ?>"
+            data-cap-target="cap-typo-pane-<?= e($slug) ?>" role="tab" aria-selected="<?= $isActive ? 'true' : 'false' ?>">
+            <span class="cap-typo-num"><?= e($p['number']) ?></span>
+            <span class="cap-typo-body">
+              <span class="cap-typo-name"><?= e($p['name']) ?></span>
+              <span class="cap-typo-desc"><?= e($p['description']) ?></span>
+            </span>
+          </button>
+        <?php endforeach; ?>
       </div>
 
-      <!-- Capability Tab Panes -->
-      <?php $idx = 0;
-      foreach ($featuredCapabilities as $slug => $p):
-        $idx++; ?>
-        <div class="cap-tab-pane <?= $idx === 1 ? 'active' : '' ?>" id="cap-pane-<?= e($slug) ?>" role="tabpanel">
-          <div class="capability-editorial-card">
-            <!-- Left Editorial Details -->
-            <div class="cap-card-body">
-              <div>
-                <div class="cap-card-eyebrow">
-                  <span>DISCIPLINE <?= e($p['number']) ?></span>
-                  <span>•</span>
-                  <span><?= e($p['name']) ?></span>
-                </div>
-                <h3 class="cap-card-title"><?= e($p['name']) ?></h3>
-                <p class="cap-card-desc"><?= e($p['description']) ?></p>
+      <!-- Right: Sticky Editorial Detail Sheet -->
+      <div class="cap-typo-detail-col">
+        <?php $idx = 0;
+        foreach ($featuredCapabilities as $slug => $p):
+          $idx++;
+          $isActive = ($idx === 1); ?>
+          <article class="cap-typo-pane <?= $isActive ? 'is-active' : '' ?>" id="cap-typo-pane-<?= e($slug) ?>" role="tabpanel" <?= $isActive ? '' : 'hidden' ?>>
+            <div class="cap-typo-kicker">DISCIPLINE <?= e($p['number']) ?> // CORE DELIVERABLES &amp; EXECUTION</div>
+            <h3 class="cap-typo-detail-title"><?= e($p['name']) ?></h3>
+            <p class="cap-typo-detail-desc"><?= e($p['description']) ?></p>
 
-                <div class="cap-deliverables-list">
-                  <div
-                    style="font-family: var(--font-mono); font-size: 0.75rem; color: #06B5F9; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem;">
-                    CORE DELIVERABLES &amp; EXECUTION:
-                  </div>
-                  <?php foreach ($p['features'] as $feat): ?>
-                    <div class="cap-deliverable-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                      <span><?= e($feat) ?></span>
-                    </div>
-                  <?php endforeach; ?>
-                </div>
-              </div>
-
-              <div>
-                <a href="<?= e($p['url']) ?>" class="btn btn-primary">
-                  <span>Explore Full <?= e($p['name']) ?> Roadmap</span>
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
+            <ul class="cap-typo-deliverables">
+              <?php foreach ($p['features'] as $feat): ?>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
                   </svg>
-                </a>
-              </div>
+                  <span><?= e($feat) ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+
+            <div class="cap-typo-actions">
+              <a href="<?= e($p['url']) ?>" class="btn btn-primary">
+                <span>Explore Full <?= e($p['name']) ?> Roadmap</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="/contact" class="btn btn-accent btn-sm">
+                <span>Consult With Tech Lead</span>
+              </a>
             </div>
-
-            <!-- Right Strategic KPI Sidebar -->
-            <div class="cap-card-sidebar">
-              <div>
-                <div class="cap-sidebar-kpi-block">
-                  <div class="cap-sidebar-kpi-label">KEY SERVICE CAPABILITIES</div>
-                  <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #F4F8FC; line-height: 1.25; margin-top: 0.4rem;">
-                    <?= e($p['name']) ?>
-                  </div>
-                </div>
-
-                <div style="margin-top: 1.75rem;">
-                  <div class="cap-sidebar-kpi-label">CORE SCOPE HIGHLIGHTS</div>
-                  <div class="cap-sidebar-chips" style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.65rem;">
-                    <?php foreach ($p['features'] as $feat): ?>
-                      <div class="cap-sidebar-chip" style="display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.85rem; font-size: 0.84rem; font-family: var(--font-sans); border-radius: 6px; background: rgba(6, 181, 249, 0.08); border: 1px solid rgba(6, 181, 249, 0.22); color: #F4F8FC;">
-                        <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #06B5F9; flex-shrink: 0;"></span>
-                        <span><?= e($feat) ?></span>
-                      </div>
-                    <?php endforeach; ?>
-                  </div>
-                </div>
-              </div>
-
-              <div style="margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem;">
-                <p style="font-size: 0.85rem; color: rgba(255,255,255,0.78); line-height: 1.5; margin-bottom: 1rem;">
-                  Need an architectural evaluation or custom scope for <?= e($p['name']) ?>?
-                </p>
-                <a href="/contact" class="btn btn-accent btn-sm">
-                  <span>Consult With Tech Lead</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      <?php endforeach; ?>
+          </article>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
@@ -630,743 +579,97 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
       </div>
-    </div>
-  </div>
 </section>
 
-<!-- ============================================================
-     NEW SECTION 1: INTERACTIVE BENEFITS ACCORDION WITH DYNAMIC GRAPHS
-     ============================================================ -->
-<section class="section benefits-section" id="benefitsSection">
-  <div class="container">
-    <div class="section-header text-center home-section-header">
-      <div class="eyebrow-badge">
-        <span class="pill-dot"></span>
-        <span>BUSINESS IMPACT</span>
-      </div>
-      <h2 class="section-title">
-        Why Businesses Choose BusinessDoctor as <span class="text-gradient-pine">Best Digital Marketing company in Delhi</span>
-      </h2>
-      <p class="lead">
-        BusinessDoctor is a full-service digital marketing company. We believe that every business has the potential to
-        grow and we provide them with complete business solutions like a strong online presence, quality lead
-        generation, better brand visibility and more leads, which help them to grow their business better. Our goal is
-        not just to grow your brand, our goal is to make your brand recognisable.
-      </p>
-    </div>
-
-    <div class="benefits-layout-grid">
-      <!-- Left Column: 6 Expandable Accordion Items -->
-      <div class="benefits-accordion" role="region" aria-label="Business Impact Benefits">
-
-        <!-- 01: Increase Brand Visibility -->
-        <div class="benefits-accordion-item active" data-index="0">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger0" aria-expanded="true"
-            aria-controls="benefitPanel0">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">01</span>
-              <span class="benefit-title">Increase Brand Visibility</span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel0" role="region" aria-labelledby="benefitTrigger0">
-            <p class="benefit-desc">
-              We increase your brand visibility through better search engine optimization, keyword research and more.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">Omnichannel Presence</span>
-              <span class="benefit-pill">Search Visibility</span>
-              <span class="benefit-pill">Brand Awareness</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02: Drive Meaningful Engagement -->
-        <div class="benefits-accordion-item" data-index="1">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger1" aria-expanded="false"
-            aria-controls="benefitPanel1">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">02</span>
-              <span class="benefit-title">Drive Meaningful Engagement</span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel1" role="region" aria-labelledby="benefitTrigger1">
-            <p class="benefit-desc">
-              We create content that not only engages but also makes a genuine connection with the audience.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">Interactive UX</span>
-              <span class="benefit-pill">Audience Retention</span>
-              <span class="benefit-pill">Multi-Touchpoint Reach</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03: Improve Return on Investment -->
-        <div class="benefits-accordion-item" data-index="2">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger2" aria-expanded="false"
-            aria-controls="benefitPanel2">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">03</span>
-              <span class="benefit-title">Improve Return on Investment</span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel2" role="region" aria-labelledby="benefitTrigger2">
-            <p class="benefit-desc">
-              Business Doctor generates a better return on investment by using an effective strategy, reducing
-              unnecessary spending.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">ROAS Optimization</span>
-              <span class="benefit-pill">CAC Reduction</span>
-              <span class="benefit-pill">Capital Efficiency</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04: Reach the Right Audience -->
-        <div class="benefits-accordion-item" data-index="3">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger3" aria-expanded="false"
-            aria-controls="benefitPanel3">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">04</span>
-              <span class="benefit-title">Reaching the right audience </span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel3" role="region" aria-labelledby="benefitTrigger3">
-            <p class="benefit-desc">
-              Business Doctor connects your business with a quality audience that is actually interested in your product
-              or service.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">Precision Segmentation</span>
-              <span class="benefit-pill">High-Intent ICP</span>
-              <span class="benefit-pill">Buyer Journey Mapping</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 05: Make Data-Driven Decisions -->
-        <div class="benefits-accordion-item" data-index="4">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger4" aria-expanded="false"
-            aria-controls="benefitPanel4">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">05</span>
-              <span class="benefit-title">Make Data-Driven Content </span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel4" role="region" aria-labelledby="benefitTrigger4">
-            <p class="benefit-desc">
-              Our team creates engaging content based on real data, audience behaviour and platform insights to get
-              better results.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">Real-Time Dashboards</span>
-              <span class="benefit-pill">Predictive Analytics</span>
-              <span class="benefit-pill">Attribution Modeling</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 06: Improve Conversion Rates -->
-        <div class="benefits-accordion-item" data-index="5">
-          <button type="button" class="benefits-accordion-trigger" id="benefitTrigger5" aria-expanded="false"
-            aria-controls="benefitPanel5">
-            <span class="benefit-trigger-left">
-              <span class="benefit-num">06</span>
-              <span class="benefit-title">Improve conversion rate </span>
-            </span>
-            <svg class="benefit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="benefits-accordion-panel" id="benefitPanel5" role="region" aria-labelledby="benefitTrigger5">
-            <p class="benefit-desc">
-              Business Doctor increases the number of conversions on your website, not just website visitors.
-            </p>
-            <div class="benefit-tag-strip">
-              <span class="benefit-pill">Conversion Architecture</span>
-              <span class="benefit-pill">A/B Testing</span>
-              <span class="benefit-pill">Friction Elimination</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Right Column: Dynamic Visualization Panel -->
-      <div class="benefits-viz-container" id="benefitsVizContainer">
-        <div class="benefits-viz-header">
-          <div>
-            <span class="benefits-viz-kicker" id="vizKicker">PERFORMANCE MODEL 01</span>
-            <h3 class="benefits-viz-heading" id="vizHeading">Brand Visibility &amp; Reach Funnel</h3>
-          </div>
-          <span class="viz-badge-demo">Illustrative Example</span>
-        </div>
-
-        <div class="benefits-viz-stage">
-          <!-- 01: Horizontal Funnel Visualization -->
-          <div class="benefits-viz-item active" data-viz="0">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Horizontal Funnel: Total Reach to Brand Searches">
-              <defs>
-                <linearGradient id="hGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0A223B" />
-                  <stop offset="100%" stop-color="#06B5F9" />
-                </linearGradient>
-                <linearGradient id="hGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#06B5F9" />
-                  <stop offset="100%" stop-color="#0099DB" />
-                </linearGradient>
-                <linearGradient id="hBridge" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#06B5F9" stop-opacity="0.12" />
-                  <stop offset="100%" stop-color="#0A223B" stop-opacity="0.04" />
-                </linearGradient>
-              </defs>
-              <!-- Stage 1 -->
-              <rect x="20" y="16" width="500" height="44" rx="8" fill="#071A2C" stroke="rgba(6, 181, 249, 0.3)"
-                stroke-width="1.2" />
-              <rect x="20" y="16" width="496" height="44" rx="8" fill="url(#hGrad1)" fill-opacity="0.25" />
-              <text x="36" y="43" fill="#F4F8FC" font-size="12.5" font-family="var(--font-display)" font-weight="700">01
-                // TOTAL REACH</text>
-              <text x="360" y="43" fill="#0099DB" font-size="13" font-family="var(--font-mono)"
-                font-weight="700">1,250,000</text>
-              <text x="475" y="43" fill="#AABBCB" font-size="11.5" font-family="var(--font-mono)">100%</text>
-
-              <!-- Bridge 1-2 -->
-              <polygon points="120,60 420,60 380,78 160,78" fill="url(#hBridge)" />
-
-              <!-- Stage 2 -->
-              <rect x="55" y="78" width="430" height="44" rx="8" fill="#071A2C" stroke="rgba(6, 181, 249, 0.35)"
-                stroke-width="1.2" />
-              <rect x="55" y="78" width="310" height="44" rx="8" fill="url(#hGrad1)" fill-opacity="0.4" />
-              <text x="71" y="105" fill="#F4F8FC" font-size="12.5" font-family="var(--font-display)"
-                font-weight="700">02 // WEBSITE VISITORS</text>
-              <text x="360" y="105" fill="#0099DB" font-size="13" font-family="var(--font-mono)"
-                font-weight="700">240,000</text>
-              <text x="445" y="105" fill="#AABBCB" font-size="11.5" font-family="var(--font-mono)">65%</text>
-
-              <!-- Bridge 2-3 -->
-              <polygon points="175,122 365,122 335,140 205,140" fill="url(#hBridge)" />
-
-              <!-- Stage 3 -->
-              <rect x="95" y="140" width="350" height="44" rx="8" fill="#071A2C" stroke="rgba(6, 181, 249, 0.45)"
-                stroke-width="1.2" />
-              <rect x="95" y="140" width="200" height="44" rx="8" fill="url(#hGrad2)" fill-opacity="0.5" />
-              <text x="111" y="167" fill="#F4F8FC" font-size="12.5" font-family="var(--font-display)"
-                font-weight="700">03 // ENGAGED AUDIENCE</text>
-              <text x="340" y="167" fill="#0099DB" font-size="13" font-family="var(--font-mono)"
-                font-weight="700">85,000</text>
-              <text x="405" y="167" fill="#AABBCB" font-size="11.5" font-family="var(--font-mono)">40%</text>
-
-              <!-- Bridge 3-4 -->
-              <polygon points="215,184 325,184 300,202 240,202" fill="url(#hBridge)" />
-
-              <!-- Stage 4 -->
-              <rect x="125" y="202" width="290" height="44" rx="8" fill="#071A2C" stroke="#06B5F9" stroke-width="1.5" />
-              <rect x="125" y="202" width="140" height="44" rx="8" fill="url(#hGrad2)" fill-opacity="0.8" />
-              <text x="140" y="229" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)"
-                font-weight="700">04 // BRAND SEARCHES</text>
-              <text x="312" y="229" fill="#0099DB" font-size="12.5" font-family="var(--font-mono)"
-                font-weight="700">42,000</text>
-              <text x="375" y="229" fill="#AABBCB" font-size="11" font-family="var(--font-mono)">24%</text>
-            </svg>
-          </div>
-
-          <!-- 02: Vertical Bar Chart -->
-          <div class="benefits-viz-item" data-viz="1">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Vertical Bar Chart: Channel Engagement">
-              <defs>
-                <linearGradient id="vBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#0099DB" />
-                  <stop offset="70%" stop-color="#06B5F9" />
-                  <stop offset="100%" stop-color="#0A223B" />
-                </linearGradient>
-              </defs>
-              <!-- Grid lines -->
-              <line x1="40" y1="35" x2="510" y2="35" stroke="rgba(6, 181, 249, 0.12)" stroke-dasharray="3 3" />
-              <text x="25" y="38" fill="#8297AA" font-size="9.5" font-family="var(--font-mono)">100%</text>
-              <line x1="40" y1="85" x2="510" y2="85" stroke="rgba(6, 181, 249, 0.12)" stroke-dasharray="3 3" />
-              <text x="28" y="88" fill="#8297AA" font-size="9.5" font-family="var(--font-mono)">75%</text>
-              <line x1="40" y1="135" x2="510" y2="135" stroke="rgba(6, 181, 249, 0.12)" stroke-dasharray="3 3" />
-              <text x="28" y="138" fill="#8297AA" font-size="9.5" font-family="var(--font-mono)">50%</text>
-              <line x1="40" y1="185" x2="510" y2="185" stroke="rgba(6, 181, 249, 0.12)" stroke-dasharray="3 3" />
-              <text x="28" y="188" fill="#8297AA" font-size="9.5" font-family="var(--font-mono)">25%</text>
-              <line x1="40" y1="215" x2="510" y2="215" stroke="rgba(6, 181, 249, 0.35)" stroke-width="1.5" />
-
-              <!-- Bar 1: Website Interaction (88%) -->
-              <rect x="65" y="59" width="56" height="156" rx="6" fill="url(#vBarGrad)" />
-              <text x="93" y="49" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">88%</text>
-              <text x="93" y="235" fill="#C3D0DE" font-size="10.5" font-family="var(--font-mono)"
-                text-anchor="middle">Website</text>
-
-              <!-- Bar 2: Social Engagement (74%) -->
-              <rect x="160" y="87" width="56" height="128" rx="6" fill="url(#vBarGrad)" />
-              <text x="188" y="77" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">74%</text>
-              <text x="188" y="235" fill="#C3D0DE" font-size="10.5" font-family="var(--font-mono)"
-                text-anchor="middle">Social</text>
-
-              <!-- Bar 3: Content Engagement (68%) -->
-              <rect x="255" y="99" width="56" height="116" rx="6" fill="url(#vBarGrad)" />
-              <text x="283" y="89" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">68%</text>
-              <text x="283" y="235" fill="#C3D0DE" font-size="10.5" font-family="var(--font-mono)"
-                text-anchor="middle">Content</text>
-
-              <!-- Bar 4: Video Engagement (94%) -->
-              <rect x="350" y="47" width="56" height="168" rx="6" fill="url(#vBarGrad)" stroke="#0099DB"
-                stroke-width="1.2" />
-              <text x="378" y="37" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">94%</text>
-              <text x="378" y="235" fill="#C3D0DE" font-size="10.5" font-family="var(--font-mono)"
-                text-anchor="middle">Video</text>
-
-              <!-- Bar 5: Email Engagement (62%) -->
-              <rect x="445" y="111" width="56" height="104" rx="6" fill="url(#vBarGrad)" />
-              <text x="473" y="101" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">62%</text>
-              <text x="473" y="235" fill="#C3D0DE" font-size="10.5" font-family="var(--font-mono)"
-                text-anchor="middle">Email</text>
-            </svg>
-          </div>
-
-          <!-- 03: Donut Chart with Center KPI -->
-          <div class="benefits-viz-item" data-viz="2">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Donut Chart: Marketing Investment and Revenue Return">
-              <circle cx="160" cy="135" r="75" stroke="#071A2C" stroke-width="26" fill="none" />
-              <circle cx="160" cy="135" r="75" stroke="#0A223B" stroke-width="24" stroke-dasharray="113 471"
-                stroke-dashoffset="-358" fill="none" />
-              <circle cx="160" cy="135" r="75" stroke="#06B5F9" stroke-width="24" stroke-dasharray="358 471"
-                stroke-dashoffset="0" stroke-linecap="round" fill="none" />
-
-              <circle cx="160" cy="135" r="54" fill="#0A1D35" stroke="rgba(6, 181, 249, 0.35)" stroke-width="1.5" />
-              <text x="160" y="125" fill="#0099DB" font-size="22" font-family="var(--font-display)" font-weight="900"
-                text-anchor="middle">4.2×</text>
-              <text x="160" y="142" fill="#F4F8FC" font-size="9" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="middle">AVERAGE ROAS</text>
-              <text x="160" y="157" fill="#06B5F9" font-size="8.5" font-family="var(--font-mono)"
-                text-anchor="middle">+320% RETURN</text>
-
-              <g transform="translate(300, 48)">
-                <rect width="215" height="66" rx="8" fill="#071A2C" stroke="rgba(6, 181, 249, 0.3)"
-                  stroke-width="1.2" />
-                <circle cx="20" cy="33" r="6" fill="#06B5F9" />
-                <text x="36" y="25" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)"
-                  font-weight="700">Revenue Return</text>
-                <text x="36" y="43" fill="#0099DB" font-size="12" font-family="var(--font-mono)" font-weight="800">76%
-                  of Total Value</text>
-                <text x="36" y="57" fill="#AABBCB" font-size="9" font-family="var(--font-mono)">Verified Commercial
-                  Lift</text>
-              </g>
-
-              <g transform="translate(300, 134)">
-                <rect width="215" height="66" rx="8" fill="#071A2C" stroke="rgba(6, 181, 249, 0.2)"
-                  stroke-width="1.2" />
-                <circle cx="20" cy="33" r="6" fill="#0A223B" stroke="#0099DB" stroke-width="1.5" />
-                <text x="36" y="25" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)"
-                  font-weight="700">Marketing Investment</text>
-                <text x="36" y="43" fill="#C3D0DE" font-size="12" font-family="var(--font-mono)" font-weight="800">24%
-                  Optimized Capital</text>
-                <text x="36" y="57" fill="#AABBCB" font-size="9" font-family="var(--font-mono)">Zero Ad Budget
-                  Waste</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- 04: Segmented Audience Funnel -->
-          <div class="benefits-viz-item" data-viz="3">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Segmented Audience Funnel">
-              <defs>
-                <linearGradient id="seg1" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0A223B" stop-opacity="0.7" />
-                  <stop offset="100%" stop-color="#06B5F9" stop-opacity="0.4" />
-                </linearGradient>
-                <linearGradient id="seg2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#06B5F9" stop-opacity="0.8" />
-                  <stop offset="100%" stop-color="#0099DB" stop-opacity="0.6" />
-                </linearGradient>
-              </defs>
-
-              <polygon points="30,20 510,20 460,58 80,58" fill="url(#seg1)" stroke="rgba(6, 181, 249, 0.35)"
-                stroke-width="1.2" />
-              <text x="270" y="38" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700"
-                text-anchor="middle">TOTAL MARKET (100% // 500K)</text>
-
-              <polygon points="85,64 455,64 415,102 125,102" fill="url(#seg1)" stroke="rgba(6, 181, 249, 0.45)"
-                stroke-width="1.2" />
-              <text x="270" y="82" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700"
-                text-anchor="middle">TARGETED SEGMENT (58% // 290K)</text>
-
-              <polygon points="130,108 410,108 370,146 170,146" fill="url(#seg1)" stroke="rgba(6, 181, 249, 0.55)"
-                stroke-width="1.2" />
-              <text x="270" y="126" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700"
-                text-anchor="middle">QUALIFIED LEADS (32% // 160K)</text>
-
-              <polygon points="175,152 365,152 335,190 205,190" fill="url(#seg2)" stroke="#06B5F9" stroke-width="1.4" />
-              <text x="270" y="171" fill="#F4F8FC" font-size="9.5" font-family="var(--font-display)" font-weight="700"
-                text-anchor="middle" letter-spacing="0.2px">ENGAGED USERS (18% // 90K)</text>
-
-              <polygon points="210,196 330,196 305,236 235,236" fill="url(#seg2)" stroke="#0099DB" stroke-width="1.6" />
-              <text x="270" y="214" fill="#061326" font-size="10.5" font-family="var(--font-display)" font-weight="900"
-                text-anchor="middle">CONVERTED</text>
-              <text x="270" y="228" fill="#061326" font-size="9" font-family="var(--font-mono)" font-weight="800"
-                text-anchor="middle">7.4% (37K)</text>
-            </svg>
-          </div>
-
-          <!-- 05: Multi-Trend Line Chart -->
-          <div class="benefits-viz-item" data-viz="4">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Multi-Trend Line Chart: Traffic, Engagement, Conversion">
-              <defs>
-                <linearGradient id="areaTraffic" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#06B5F9" stop-opacity="0.35" />
-                  <stop offset="100%" stop-color="#0A223B" stop-opacity="0.0" />
-                </linearGradient>
-              </defs>
-
-              <line x1="45" y1="30" x2="510" y2="30" stroke="rgba(6, 181, 249, 0.1)" stroke-dasharray="3 3" />
-              <line x1="45" y1="80" x2="510" y2="80" stroke="rgba(6, 181, 249, 0.1)" stroke-dasharray="3 3" />
-              <line x1="45" y1="130" x2="510" y2="130" stroke="rgba(6, 181, 249, 0.1)" stroke-dasharray="3 3" />
-              <line x1="45" y1="180" x2="510" y2="180" stroke="rgba(6, 181, 249, 0.1)" stroke-dasharray="3 3" />
-              <line x1="45" y1="210" x2="510" y2="210" stroke="rgba(6, 181, 249, 0.35)" stroke-width="1.5" />
-
-              <text x="60" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M1</text>
-              <text x="145" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M2</text>
-              <text x="230" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M3</text>
-              <text x="315" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M4</text>
-              <text x="400" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M5</text>
-              <text x="485" y="226" fill="#8297AA" font-size="10" font-family="var(--font-mono)">M6</text>
-
-              <path d="M 60,185 C 130,165 200,135 270,105 C 340,80 415,55 485,38 L 485,210 L 60,210 Z"
-                fill="url(#areaTraffic)" />
-              <path d="M 60,185 C 130,165 200,135 270,105 C 340,80 415,55 485,38" stroke="#06B5F9" stroke-width="3"
-                stroke-linecap="round" />
-              <path d="M 60,195 C 130,185 200,160 270,130 C 340,110 415,85 485,65" stroke="#0099DB" stroke-width="2.5"
-                stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 60,205 C 130,200 200,185 270,165 C 340,140 415,115 485,92" stroke="#6EE7B7" stroke-width="2"
-                stroke-dasharray="2 3" stroke-linecap="round" />
-
-              <circle cx="60" cy="185" r="4" fill="#071A2C" stroke="#06B5F9" stroke-width="2" />
-              <circle cx="270" cy="105" r="4.5" fill="#071A2C" stroke="#06B5F9" stroke-width="2" />
-              <circle cx="485" cy="38" r="5" fill="#0099DB" stroke="#071A2C" stroke-width="2" />
-
-              <g transform="translate(60, 245)">
-                <line x1="0" y1="6" x2="20" y2="6" stroke="#06B5F9" stroke-width="3" />
-                <text x="26" y="10" fill="#F4F8FC" font-size="10" font-family="var(--font-mono)">Traffic (+240%)</text>
-                <line x1="140" y1="6" x2="160" y2="6" stroke="#0099DB" stroke-width="2.5" stroke-dasharray="4 3" />
-                <text x="166" y="10" fill="#0099DB" font-size="10" font-family="var(--font-mono)">Engagement
-                  (88%)</text>
-                <line x1="300" y1="6" x2="320" y2="6" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="2 3" />
-                <text x="326" y="10" fill="#C3D0DE" font-size="10" font-family="var(--font-mono)">Conversion
-                  (4.8%)</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- 06: Conversion Funnel -->
-          <div class="benefits-viz-item" data-viz="5">
-            <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="benefits-chart-svg"
-              aria-label="Conversion Funnel: Visitors to Conversions">
-              <defs>
-                <linearGradient id="cfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0A223B" />
-                  <stop offset="100%" stop-color="#06B5F9" />
-                </linearGradient>
-              </defs>
-
-              <!-- Stage 1: Visitors -->
-              <rect x="30" y="12" width="480" height="32" rx="6" fill="#071A2C" stroke="rgba(6, 181, 249, 0.3)"
-                stroke-width="1.2" />
-              <rect x="30" y="12" width="476" height="32" rx="6" fill="url(#cfGrad)" fill-opacity="0.25" />
-              <text x="44" y="32" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700">1.
-                VISITORS</text>
-              <text x="448" y="32" fill="#0099DB" font-size="11.5" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="end">10,000</text>
-              <text x="496" y="32" fill="#AABBCB" font-size="11" font-family="var(--font-mono)"
-                text-anchor="end">100%</text>
-
-              <!-- Drop-off 1 -->
-              <text x="270" y="55" fill="#8297AA" font-size="9" font-family="var(--font-mono)" text-anchor="middle"
-                dominant-baseline="middle">▼ -36% (High-intent discovery filter)</text>
-
-              <!-- Stage 2: Product/Service Views -->
-              <rect x="65" y="64" width="410" height="32" rx="6" fill="#071A2C" stroke="rgba(6, 181, 249, 0.35)"
-                stroke-width="1.2" />
-              <rect x="65" y="64" width="310" height="32" rx="6" fill="url(#cfGrad)" fill-opacity="0.3" />
-              <text x="79" y="84" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700">2.
-                PRODUCT/SERVICE VIEWS</text>
-              <text x="413" y="84" fill="#0099DB" font-size="11.5" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="end">6,400</text>
-              <text x="461" y="84" fill="#AABBCB" font-size="11" font-family="var(--font-mono)"
-                text-anchor="end">64%</text>
-
-              <!-- Drop-off 2 -->
-              <text x="270" y="106" fill="#8297AA" font-size="9" font-family="var(--font-mono)" text-anchor="middle"
-                dominant-baseline="middle">▼ -30% (Solution alignment evaluation)</text>
-
-              <!-- Stage 3: Enquiries -->
-              <rect x="100" y="116" width="340" height="32" rx="6" fill="#071A2C" stroke="rgba(6, 181, 249, 0.45)"
-                stroke-width="1.2" />
-              <rect x="100" y="116" width="190" height="32" rx="6" fill="url(#cfGrad)" fill-opacity="0.35" />
-              <text x="114" y="136" fill="#F4F8FC" font-size="11.5" font-family="var(--font-display)" font-weight="700">3.
-                ENQUIRIES</text>
-              <text x="378" y="136" fill="#0099DB" font-size="11.5" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="end">3,400</text>
-              <text x="426" y="136" fill="#AABBCB" font-size="11" font-family="var(--font-mono)"
-                text-anchor="end">34%</text>
-
-              <!-- Drop-off 3 -->
-              <text x="270" y="158" fill="#8297AA" font-size="9" font-family="var(--font-mono)" text-anchor="middle"
-                dominant-baseline="middle">▼ -16% (Scope and qualification fit)</text>
-
-              <!-- Stage 4: Qualified Leads -->
-              <rect x="135" y="168" width="270" height="32" rx="6" fill="#071A2C" stroke="rgba(6, 181, 249, 0.55)"
-                stroke-width="1.2" />
-              <rect x="135" y="168" width="125" height="32" rx="6" fill="url(#cfGrad)" fill-opacity="0.4" />
-              <text x="149" y="188" fill="#F4F8FC" font-size="11" font-family="var(--font-display)" font-weight="700">4.
-                QUALIFIED LEADS</text>
-              <text x="343" y="188" fill="#0099DB" font-size="11.5" font-family="var(--font-mono)" font-weight="700"
-                text-anchor="end">1,800</text>
-              <text x="391" y="188" fill="#AABBCB" font-size="11" font-family="var(--font-mono)"
-                text-anchor="end">18%</text>
-
-              <!-- Drop-off 4 -->
-              <text x="270" y="210" fill="#8297AA" font-size="9" font-family="var(--font-mono)" text-anchor="middle"
-                dominant-baseline="middle">▼ -9.8% (Commercial commitment)</text>
-
-              <!-- Stage 5: Conversions -->
-              <rect x="155" y="220" width="230" height="34" rx="8" fill="#071A2C" stroke="#06B5F9" stroke-width="1.6" />
-              <rect x="155" y="220" width="230" height="34" rx="8" fill="#06B5F9" fill-opacity="0.18" />
-              <text x="169" y="241" fill="#0099DB" font-size="11" font-family="var(--font-display)" font-weight="800">5.
-                CONVERSIONS</text>
-              <text x="323" y="241" fill="#06B5F9" font-size="11.5" font-family="var(--font-mono)" font-weight="800"
-                text-anchor="end">820</text>
-              <text x="371" y="241" fill="#06B5F9" font-size="11" font-family="var(--font-mono)" font-weight="800"
-                text-anchor="end">8.2%</text>
-            </svg>
-          </div>
-        </div>
-
-        <div class="benefits-viz-footnote">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="16" x2="12" y2="12" />
-            <line x1="12" y1="8" x2="12.01" y2="8" />
-          </svg>
-          <span>Illustrative benchmark model. Values shown for visual demonstration of methodology.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================
      5. THE 5-STAGE ENTERPRISE APPROACH (INTERACTIVE MOVABLE TRACK)
      ============================================================ -->
-<section class="stage-carousel-section" id="methodologySection">
+<section class="stage-carousel-section approach-manifesto-section" id="methodologySection">
   <div class="container">
-    <div class="stage-top-bar">
-      <div class="stage-header-col">
+    <div class="manifesto-intro-grid">
+      <div class="manifesto-intro-left">
         <div class="eyebrow-badge">
           <span class="pill-dot"></span>
           <span>OUR APPROACH</span>
         </div>
-        <h2 class="section-title">
+        <h2 class="section-title manifesto-headline">
           A strong approach &amp; <span class="text-gradient-pine">for business growth</span>
         </h2>
-        <p class="lead">
+      </div>
+      <div class="manifesto-intro-right">
+        <p class="lead manifesto-lead">
           We work according to what you need and what your brand needs. We inspect your business, customise a plan and
           monitor it until it reaches its full potential.
         </p>
       </div>
+    </div>
 
-      <div class="stage-controls-col">
-        <div class="stage-controls-row">
-          <div class="stage-drag-hint">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-            <span>Drag or Swipe to Explore</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </div>
-          <div class="stage-counter-badge" aria-live="polite">
-            STAGE <span class="active-num" id="currentStageNum">01</span> / 05
-          </div>
-          <button type="button" class="stage-nav-btn" id="stagePrevBtn" aria-label="Previous stage" disabled>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button type="button" class="stage-nav-btn" id="stageNextBtn" aria-label="Next stage">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+    <!-- Visually Connected Editorial Manifesto Narrative -->
+    <div class="manifesto-chapters">
+      <article class="manifesto-chapter manifesto-left">
+        <div class="manifesto-num">01</div>
+        <div class="manifesto-content">
+          <span class="manifesto-phase">PHASE 01 // ARCHITECTURAL AUDIT</span>
+          <h3 class="manifesto-title">Discover</h3>
+          <p class="manifesto-desc">
+            We start with understanding your goals, business needs, target audience and challenges. It helps us to
+            create a strategy for your business.
+          </p>
+          <div class="manifesto-deliverable">STAGE DELIVERABLE: Full Architecture &amp; Funnel Audit</div>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <!-- Quick Jump Step Pills -->
-    <div class="stage-pills-row" role="tablist" aria-label="Stage selector">
-      <button type="button" class="stage-pill active" data-stage="0" role="tab" aria-selected="true">
-        <span>01</span> Discover
-      </button>
-      <button type="button" class="stage-pill" data-stage="1" role="tab" aria-selected="false">
-        <span>02</span> Strategize
-      </button>
-      <button type="button" class="stage-pill" data-stage="2" role="tab" aria-selected="false">
-        <span>03</span> Engineer
-      </button>
-      <button type="button" class="stage-pill" data-stage="3" role="tab" aria-selected="false">
-        <span>04</span> Optimize
-      </button>
-      <button type="button" class="stage-pill" data-stage="4" role="tab" aria-selected="false">
-        <span>05</span> Grow
-      </button>
-    </div>
+      <article class="manifesto-chapter manifesto-right">
+        <div class="manifesto-num">02</div>
+        <div class="manifesto-content">
+          <span class="manifesto-phase">PHASE 02 // SYSTEMS ARCHITECTURE</span>
+          <h3 class="manifesto-title">Strategies</h3>
+          <p class="manifesto-desc">
+            Strategies are the main foundation of the growth journey. We customize every strategy while keeping your
+            needs and goals in mind.
+          </p>
+          <div class="manifesto-deliverable">STAGE DELIVERABLE: Systems Blueprint &amp; KPI SLAs</div>
+        </div>
+      </article>
 
-    <!-- Progress Indicator Bar -->
-    <div class="stage-progress-track" aria-hidden="true">
-      <div class="stage-progress-fill" id="stageProgressFill" style="width: 20%;"></div>
-    </div>
+      <article class="manifesto-chapter manifesto-left">
+        <div class="manifesto-num">03</div>
+        <div class="manifesto-content">
+          <span class="manifesto-phase">PHASE 03 // FULL-STACK BUILD</span>
+          <h3 class="manifesto-title">Engineer</h3>
+          <p class="manifesto-desc">
+            Execute the plan with seo, ads, website development and more so that you can achieve your business goal.
+          </p>
+          <div class="manifesto-deliverable">STAGE DELIVERABLE: Production-Ready Applications</div>
+        </div>
+      </article>
 
-    <!-- Movable Track Viewport -->
-    <div class="stage-carousel-viewport" id="stageCarouselViewport" role="region" aria-roledescription="carousel"
-      aria-label="5-Stage Engineering and Growth Methodology" tabindex="0">
-      <div class="stage-track" id="stageTrack">
+      <article class="manifesto-chapter manifesto-right">
+        <div class="manifesto-num">04</div>
+        <div class="manifesto-content">
+          <span class="manifesto-phase">PHASE 04 // PERFORMANCE &amp; ROAS</span>
+          <h3 class="manifesto-title">Optimization</h3>
+          <p class="manifesto-desc">
+            At Businessdoctor, after executing the strategy, we optimise performance. We find out what is working well
+            and where we need necessary changes
+          </p>
+          <div class="manifesto-deliverable">STAGE DELIVERABLE: Sub-Second Load &amp; Higher ROAS</div>
+        </div>
+      </article>
 
-        <!-- Step 1: Discover -->
-        <article class="stage-card is-active" data-index="0" role="group" aria-roledescription="slide"
-          aria-label="Stage 1 of 5: Discover">
-          <div class="stage-watermark">01</div>
-          <div>
-            <div class="stage-card-meta">
-              <span class="stage-phase-tag">PHASE 01 // ARCHITECTURAL AUDIT</span>
-            </div>
-            <div class="stage-title-row" style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
-              <span class="approach-num" style="margin-bottom: 0; line-height: 1; flex-shrink: 0;">01</span>
-              <h3 class="approach-title" style="margin-bottom: 0; line-height: 1.2;">Discover</h3>
-            </div>
-            <p class="approach-desc">
-              We start with understanding your goals, business needs, target audience and challenges. It helps us to
-              create a strategy for your business.
-            </p>
-          </div>
-          <div class="approach-deliverable">
-            STAGE DELIVERABLE: Full Architecture &amp; Funnel Audit
-          </div>
-        </article>
-
-        <!-- Step 2: Strategize -->
-        <article class="stage-card" data-index="1" role="group" aria-roledescription="slide"
-          aria-label="Stage 2 of 5: Strategize">
-          <div class="stage-watermark">02</div>
-          <div>
-            <div class="stage-card-meta">
-              <span class="stage-phase-tag">PHASE 02 // SYSTEMS ARCHITECTURE</span>
-            </div>
-            <div class="stage-title-row" style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
-              <span class="approach-num" style="margin-bottom: 0; line-height: 1; flex-shrink: 0;">02</span>
-              <h3 class="approach-title" style="margin-bottom: 0; line-height: 1.2;">Strategies</h3>
-            </div>
-            <p class="approach-desc">
-              Strategies are the main foundation of the growth journey. We customize every strategy while keeping your
-              needs and goals in mind.
-            </p>
-          </div>
-          <div class="approach-deliverable">
-            STAGE DELIVERABLE: Systems Blueprint &amp; KPI SLAs
-          </div>
-        </article>
-
-        <!-- Step 3: Engineer -->
-        <article class="stage-card" data-index="2" role="group" aria-roledescription="slide"
-          aria-label="Stage 3 of 5: Engineer">
-          <div class="stage-watermark">03</div>
-          <div>
-            <div class="stage-card-meta">
-              <span class="stage-phase-tag">PHASE 03 // FULL-STACK BUILD</span>
-            </div>
-            <div class="stage-title-row" style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
-              <span class="approach-num" style="margin-bottom: 0; line-height: 1; flex-shrink: 0;">03</span>
-              <h3 class="approach-title" style="margin-bottom: 0; line-height: 1.2;">Engineer</h3>
-            </div>
-            <p class="approach-desc">
-              Execute the plan with seo, ads, website development and more so that you can achieve your business goal.
-            </p>
-          </div>
-          <div class="approach-deliverable">
-            STAGE DELIVERABLE: Production-Ready Applications
-          </div>
-        </article>
-
-        <!-- Step 4: Optimize -->
-        <article class="stage-card" data-index="3" role="group" aria-roledescription="slide"
-          aria-label="Stage 4 of 5: Optimize">
-          <div class="stage-watermark">04</div>
-          <div>
-            <div class="stage-card-meta">
-              <span class="stage-phase-tag">PHASE 04 // PERFORMANCE &amp; ROAS</span>
-            </div>
-            <div class="stage-title-row" style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
-              <span class="approach-num" style="margin-bottom: 0; line-height: 1; flex-shrink: 0;">04</span>
-              <h3 class="approach-title" style="margin-bottom: 0; line-height: 1.2;">Optimization</h3>
-            </div>
-            <p class="approach-desc">
-              At Businessdoctor, after executing the strategy, we optimise performance. We find out what is working well
-              and where we need necessary changes
-            </p>
-          </div>
-          <div class="approach-deliverable">
-            STAGE DELIVERABLE: Sub-Second Load &amp; Higher ROAS
-          </div>
-        </article>
-
-        <!-- Step 5: Grow -->
-        <article class="stage-card" data-index="4" role="group" aria-roledescription="slide"
-          aria-label="Stage 5 of 5: Grow">
-          <div class="stage-watermark">05</div>
-          <div>
-            <div class="stage-card-meta">
-              <span class="stage-phase-tag">PHASE 05 // SCALE &amp; RETENTION</span>
-            </div>
-            <div class="stage-title-row" style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem;">
-              <span class="approach-num" style="margin-bottom: 0; line-height: 1; flex-shrink: 0;">05</span>
-              <h3 class="approach-title" style="margin-bottom: 0; line-height: 1.2;">Grow</h3>
-            </div>
-            <p class="approach-desc">
-              At Businessdoctor, we focus on taking your business to the next level. Our team focuses on building your
-              online presence more strongly.
-            </p>
-          </div>
-          <div class="approach-deliverable">
-            STAGE DELIVERABLE: Scalable Revenue &amp; Retained Value
-          </div>
-        </article>
-
-      </div>
+      <article class="manifesto-chapter manifesto-left">
+        <div class="manifesto-num">05</div>
+        <div class="manifesto-content">
+          <span class="manifesto-phase">PHASE 05 // SCALE &amp; RETENTION</span>
+          <h3 class="manifesto-title">Grow</h3>
+          <p class="manifesto-desc">
+            At Businessdoctor, we focus on taking your business to the next level. Our team focuses on building your
+            online presence more strongly.
+          </p>
+          <div class="manifesto-deliverable">STAGE DELIVERABLE: Scalable Revenue &amp; Retained Value</div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2052,8 +1355,6 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
       </div>
-    </div>
-  </div>
 </section>
 
 <!-- ============================================================
@@ -2086,8 +1387,6 @@ require_once __DIR__ . '/includes/header.php';
           </a>
         </div>
       </div>
-    </div>
-  </div>
 </section>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

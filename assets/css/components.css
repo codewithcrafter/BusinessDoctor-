@@ -3770,6 +3770,12 @@ body {
   background: #071A2C !important;
   border: 1px solid rgba(6, 181, 249, 0.25) !important;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(6, 181, 249, 0.15) !important;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.enterprise-hud-card.is-centered {
+  border-color: rgba(6, 181, 249, 0.45) !important;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78), 0 0 48px rgba(6, 181, 249, 0.24) !important;
 }
 
 .hud-metric-card {
@@ -6534,5 +6540,1407 @@ textarea::placeholder {
   }
   .blog-sidebar-column .page-toc-card {
     max-height: none;
+  }
+}
+
+
+/* ============================================================
+   HOMEPAGE EDITORIAL REDESIGN:
+   1. FEATURED CAPABILITIES (Vertical Rail + Editorial Dossier)
+   2. BUSINESS IMPACT (Asymmetric Impact Matrix + Live Model)
+   3. OUR APPROACH (Editorial Split-Stage Dossier)
+   ============================================================ */
+
+/* --- 1. FEATURED CAPABILITIES --- */
+.capabilities-editorial-section {
+  background: #061326;
+  padding: 5.5rem 0;
+}
+
+.cap-editorial-header {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cap-header-left .section-title {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.cap-header-right {
+  border-left: 2px solid rgba(6, 181, 249, 0.45);
+  padding-left: 1.5rem;
+}
+
+.cap-header-count {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #06B5F9;
+  margin-bottom: 0.65rem;
+}
+
+.cap-header-right .lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #AABBCB;
+}
+
+.capabilities-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.cap-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cap-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  background: #081A33;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #C4D2E0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cap-rail-item:hover {
+  background: #0B2242;
+  border-color: rgba(6, 181, 249, 0.35);
+  color: #F4F8FC;
+}
+
+.cap-rail-item.active {
+  background: #0E294D;
+  border-color: #06B5F9;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.cap-rail-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #06B5F9;
+  flex-shrink: 0;
+}
+
+.cap-rail-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.cap-rail-arrow {
+  font-size: 0.9rem;
+  color: #06B5F9;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cap-rail-item.active .cap-rail-arrow,
+.cap-rail-item:hover .cap-rail-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cap-dossier-stage .cap-tab-pane {
+  display: none;
+}
+
+.cap-dossier-stage .cap-tab-pane.active {
+  display: block;
+  animation: capFadeIn 0.24s ease-out;
+}
+
+@keyframes capFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cap-dossier-card {
+  background: #071A2C;
+  border: 1px solid rgba(6, 181, 249, 0.24);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cap-dossier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cap-dossier-watermark {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(6, 181, 249, 0.14);
+  user-select: none;
+}
+
+.cap-dossier-card .cap-card-title {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  color: #F4F8FC;
+  margin-bottom: 0.85rem;
+}
+
+.cap-dossier-card .cap-card-desc {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #BDD0E2;
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.cap-dossier-deliverables {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cap-deliverables-heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #06B5F9;
+  margin-bottom: 1rem;
+}
+
+.cap-deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+}
+
+.cap-dossier-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- 2. BUSINESS IMPACT --- */
+.impact-editorial-section {
+  padding: 5.5rem 0;
+}
+
+.impact-editorial-header {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.impact-header-main .section-title {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.impact-header-aside {
+  border-left: 2px solid rgba(6, 181, 249, 0.45);
+  padding-left: 1.5rem;
+}
+
+.impact-aside-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #06B5F9;
+  margin-bottom: 0.65rem;
+}
+
+.impact-header-aside .lead {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.impact-asymmetric-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.impact-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.impact-pillar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.35rem 1.4rem;
+  background: #081A33;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.impact-pillar-card:hover {
+  background: #0B2242;
+  border-color: rgba(6, 181, 249, 0.38);
+  transform: translateY(-2px);
+}
+
+.impact-pillar-card.active {
+  background: #0D2748;
+  border-color: #06B5F9;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.impact-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.65rem;
+}
+
+.impact-pillar-arrow {
+  font-size: 0.9rem;
+  color: #06B5F9;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.impact-pillar-card.active .impact-pillar-arrow,
+.impact-pillar-card:hover .impact-pillar-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.impact-pillar-card .benefit-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #F4F8FC;
+}
+
+.impact-pillar-card .benefit-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #B4C5D6;
+  margin-bottom: 0.9rem;
+}
+
+.impact-pillar-card .benefit-tag-strip {
+  margin-top: auto;
+}
+
+.impact-asymmetric-grid .benefits-viz-container {
+  position: sticky;
+  top: 6rem;
+}
+
+/* --- 3. OUR APPROACH --- */
+.approach-editorial-section {
+  padding: 5.5rem 0;
+}
+
+.approach-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.approach-editorial-left {
+  position: sticky;
+  top: 6rem;
+}
+
+.approach-editorial-title {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.approach-editorial-lead {
+  margin-bottom: 2rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.approach-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.approach-index-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  background: #081A33;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.approach-index-item:hover {
+  background: #0B2242;
+  border-color: rgba(6, 181, 249, 0.35);
+}
+
+.approach-index-item.is-active {
+  background: #0E294D;
+  border-color: #06B5F9;
+}
+
+.approach-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #06B5F9;
+  flex-shrink: 0;
+}
+
+.approach-index-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.approach-index-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #F4F8FC;
+}
+
+.approach-index-phase {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #8BA3BA;
+  letter-spacing: 0.06em;
+}
+
+.approach-index-arrow {
+  color: #06B5F9;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.approach-index-item.is-active .approach-index-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.approach-spotlight-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.approach-spotlight-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.approach-spotlight-deck {
+  margin-top: 1.25rem;
+}
+
+.approach-spotlight-card {
+  background: #071A2C;
+  border: 1px solid rgba(6, 181, 249, 0.26);
+  border-radius: 16px;
+  padding: 2.75rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.approach-spotlight-card[hidden] {
+  display: none;
+}
+
+.approach-spotlight-watermark {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.75rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(6, 181, 249, 0.09);
+  pointer-events: none;
+  user-select: none;
+}
+
+.approach-spotlight-meta {
+  margin-bottom: 1.25rem;
+}
+
+.approach-spotlight-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.approach-spotlight-head .approach-num {
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+.approach-spotlight-head .approach-title {
+  margin-bottom: 0;
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  color: #F4F8FC;
+}
+
+.approach-spotlight-card .approach-desc {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #BDD0E2;
+  max-width: 58ch;
+  margin-bottom: 2rem;
+}
+
+/* --- RESPONSIVE BREAKPOINTS FOR REDESIGNED SECTIONS --- */
+@media (max-width: 1024px) {
+  .cap-editorial-header,
+  .impact-editorial-header,
+  .approach-editorial-grid,
+  .impact-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .cap-header-right,
+  .impact-header-aside {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.25rem;
+  }
+
+  .capabilities-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cap-rail-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approach-editorial-left,
+  .impact-asymmetric-grid .benefits-viz-container {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap-rail-nav,
+  .cap-deliverables-grid,
+  .impact-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cap-dossier-card,
+  .approach-spotlight-card {
+    padding: 1.65rem 1.35rem;
+  }
+}
+
+
+/* ============================================================
+   SECOND-PASS DISTINCT ARCHITECTURES:
+   1. OUR APPROACH — Horizontal Editorial Process Timeline
+   2. BUSINESS IMPACT — Large Editorial Impact Dashboard
+   3. FEATURED CAPABILITIES — Interactive Indexed Directory
+   ============================================================ */
+
+/* --- 1. OUR APPROACH: Horizontal Editorial Process Timeline --- */
+.approach-timeline-section {
+  padding: 5.5rem 0;
+  background: #061326;
+}
+
+.approach-timeline-header {
+  max-width: 780px;
+  margin-bottom: 3.5rem;
+}
+
+.approach-timeline-title {
+  text-align: left;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.approach-timeline-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #AABBCB;
+}
+
+.approach-timeline-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.approach-timeline-rail {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, #06B5F9 0%, rgba(6, 181, 249, 0.25) 100%);
+  z-index: 0;
+}
+
+.approach-timeline-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #071A2C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25rem 1.15rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.approach-timeline-step:hover {
+  border-color: rgba(6, 181, 249, 0.45);
+  transform: translateY(-3px);
+}
+
+.approach-node-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.approach-node-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #061326;
+  border: 2px solid #06B5F9;
+  color: #06B5F9;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.approach-node-phase {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #8BA3BA;
+  line-height: 1.3;
+}
+
+.approach-step-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0 0 0.6rem;
+}
+
+.approach-step-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #B4C5D6;
+  margin: 0 0 1.25rem;
+}
+
+.approach-step-deliverable {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: #06B5F9;
+}
+
+.approach-step-deliverable span {
+  display: block;
+  color: #8BA3BA;
+  font-size: 0.64rem;
+  margin-bottom: 0.2rem;
+}
+
+/* --- 2. BUSINESS IMPACT: Large Editorial Impact Dashboard --- */
+.impact-dashboard-section {
+  padding: 5.5rem 0;
+}
+
+.impact-dashboard-header {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 2.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.impact-dashboard-shell {
+  background: #071A2C;
+  border: 1px solid rgba(6, 181, 249, 0.22);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.impact-dashboard-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  padding: 2.25rem;
+  align-items: center;
+}
+
+.impact-spotlight-pane[hidden] {
+  display: none;
+}
+
+.impact-spotlight-num {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(6, 181, 249, 0.22);
+  margin-bottom: 0.75rem;
+}
+
+.impact-spotlight-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0 0 0.9rem;
+}
+
+.impact-spotlight-desc {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #BDD0E2;
+  margin: 0 0 1.5rem;
+}
+
+.impact-selector-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #061326;
+}
+
+.impact-selector-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.impact-selector-tab:last-child {
+  border-right: none;
+}
+
+.impact-selector-tab:hover {
+  background: rgba(6, 181, 249, 0.06);
+}
+
+.impact-selector-tab.active {
+  background: #0E294D;
+  box-shadow: inset 0 3px 0 #06B5F9;
+}
+
+.impact-tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #06B5F9;
+}
+
+.impact-tab-label {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #E2ECF5;
+  line-height: 1.3;
+}
+
+/* --- 3. FEATURED CAPABILITIES: Interactive Indexed Directory --- */
+.capabilities-directory-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cap-dir-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease;
+}
+
+.cap-dir-row.is-open {
+  background: #071A2C;
+}
+
+.cap-dir-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.65rem 1.25rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cap-dir-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #06B5F9;
+}
+
+.cap-dir-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cap-dir-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: #F4F8FC;
+}
+
+.cap-dir-summary {
+  font-size: 0.92rem;
+  color: #9FB3C8;
+  line-height: 1.5;
+  max-width: 78ch;
+}
+
+.cap-dir-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #06B5F9;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(6, 181, 249, 0.3);
+  border-radius: 999px;
+}
+
+.cap-dir-row.is-open .cap-dir-toggle svg {
+  transform: rotate(180deg);
+}
+
+.cap-dir-panel[hidden] {
+  display: none;
+}
+
+.cap-dir-panel-inner {
+  padding: 0 1.25rem 2rem calc(64px + 2.75rem);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1100px) {
+  .approach-timeline-track {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .approach-timeline-rail {
+    display: none;
+  }
+  .impact-dashboard-header,
+  .impact-dashboard-stage {
+    grid-template-columns: 1fr;
+  }
+  .impact-selector-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .impact-selector-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cap-dir-trigger {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1.25rem 0.75rem;
+  }
+  .cap-dir-toggle {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.35rem;
+  }
+  .cap-dir-panel-inner {
+    padding: 0 0.75rem 1.5rem;
+  }
+}
+
+
+/* ============================================================
+   CREATIVE REDESIGN ROUND 3:
+   1. OUR APPROACH — Bold Editorial Manifesto Composition
+   2. BUSINESS IMPACT — Magazine-Style Visual Composition
+   3. FEATURED CAPABILITIES — Interactive Typographic Index
+   ============================================================ */
+
+/* --- 1. OUR APPROACH: Editorial Manifesto --- */
+.approach-manifesto-section {
+  padding: 6rem 0;
+  background: #061326;
+}
+
+.manifesto-intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: end;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 3.5rem;
+}
+
+.manifesto-headline {
+  text-align: left;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  margin-bottom: 0;
+}
+
+.manifesto-lead {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: #B4C5D6;
+}
+
+.manifesto-chapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.manifesto-chapter {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 620px);
+  gap: 2rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: start;
+}
+
+.manifesto-chapter.manifesto-right {
+  margin-left: auto;
+}
+
+.manifesto-num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: rgba(6, 181, 249, 0.28);
+  letter-spacing: -0.04em;
+}
+
+.manifesto-phase {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #06B5F9;
+  margin-bottom: 0.5rem;
+}
+
+.manifesto-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0 0 0.75rem;
+}
+
+.manifesto-desc {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #C4D2E0;
+  margin: 0 0 1rem;
+}
+
+.manifesto-deliverable {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #8BA3BA;
+}
+
+/* --- 2. BUSINESS IMPACT: Magazine-Style Composition --- */
+.impact-magazine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.impact-magazine-visual {
+  position: sticky;
+  top: 6rem;
+}
+
+.impact-magazine-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.impact-mag-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid transparent;
+  padding: 1.35rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.impact-mag-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.impact-mag-item.active {
+  border-left-color: #06B5F9;
+  background: rgba(6, 181, 249, 0.04);
+}
+
+.impact-mag-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.impact-mag-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #06B5F9;
+}
+
+.impact-mag-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0;
+}
+
+.impact-mag-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #B4C5D6;
+  margin: 0 0 0.75rem;
+}
+
+/* --- 3. FEATURED CAPABILITIES: Interactive Typographic Index --- */
+.cap-typographic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.cap-typo-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cap-typo-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0.62;
+}
+
+.cap-typo-item:hover,
+.cap-typo-item.is-active {
+  opacity: 1;
+}
+
+.cap-typo-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #06B5F9;
+}
+
+.cap-typo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cap-typo-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 700;
+  color: #F4F8FC;
+  line-height: 1.2;
+}
+
+.cap-typo-item.is-active .cap-typo-name {
+  color: #06B5F9;
+}
+
+.cap-typo-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #9FB3C8;
+}
+
+.cap-typo-detail-col {
+  position: sticky;
+  top: 6rem;
+  padding: 2rem 0 2rem 2.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cap-typo-pane[hidden] {
+  display: none;
+}
+
+.cap-typo-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #06B5F9;
+  margin-bottom: 0.85rem;
+}
+
+.cap-typo-detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0 0 0.85rem;
+}
+
+.cap-typo-detail-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #C4D2E0;
+  margin: 0 0 1.75rem;
+}
+
+.cap-typo-deliverables {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cap-typo-deliverables li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: #E2ECF5;
+}
+
+.cap-typo-deliverables svg {
+  width: 16px;
+  height: 16px;
+  color: #06B5F9;
+  flex-shrink: 0;
+}
+
+.cap-typo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .manifesto-intro-grid,
+  .impact-magazine-grid,
+  .cap-typographic-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .manifesto-chapter,
+  .manifesto-chapter.manifesto-right {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-left: 0;
+  }
+  .impact-magazine-visual,
+  .cap-typo-detail-col {
+    position: static;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 2rem;
+  }
+}
+
+
+/* ============================================================
+   BUSINESS IMPACT ONLY — 3-Column Central Visual Composition
+   ============================================================ */
+.impact-centerpiece-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.impact-wing {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.impact-centerpiece-visual {
+  position: sticky;
+  top: 6rem;
+}
+
+@media (max-width: 1080px) {
+  .impact-centerpiece-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .impact-centerpiece-visual {
+    grid-column: 1 / -1;
+    order: -1;
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .impact-centerpiece-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   BUSINESS IMPACT: HERO-LIKE INTERACTIVE IMPACT EXPERIENCE
+   ============================================================ */
+.impact-experience-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.impact-node-ring {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 980px;
+}
+
+.impact-node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.05rem;
+  background: rgba(7, 26, 44, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: #C4D2E0;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.impact-node-pill:hover {
+  border-color: rgba(6, 181, 249, 0.5);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.impact-node-pill.active {
+  background: #0E294D;
+  border-color: #06B5F9;
+  color: #FFFFFF;
+  box-shadow: 0 0 24px rgba(6, 181, 249, 0.22);
+}
+
+.impact-node-idx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #06B5F9;
+}
+
+.impact-node-name {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.impact-focal-visual {
+  width: 100%;
+  max-width: 820px;
+  position: relative;
+}
+
+.impact-focal-visual::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8%;
+  background: radial-gradient(circle at center, rgba(6, 181, 249, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.impact-focal-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+.impact-reveal-deck {
+  width: 100%;
+  max-width: 920px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1.75rem;
+}
+
+.impact-reveal-pane {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  animation: impactRevealIn 0.28s ease-out;
+}
+
+.impact-reveal-pane[hidden] {
+  display: none;
+}
+
+@keyframes impactRevealIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.impact-reveal-num {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(6, 181, 249, 0.35);
+}
+
+.impact-reveal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #F4F8FC;
+  margin: 0 0 0.35rem;
+}
+
+.impact-reveal-desc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #BDD0E2;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-node-pill,
+  .impact-reveal-pane {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .impact-reveal-pane {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 }

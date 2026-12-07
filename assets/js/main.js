@@ -969,17 +969,27 @@ function initHeroScrollAnimation() {
         revealedLayer.style.pointerEvents = revOpacity > 0.5 ? 'auto' : 'none';
       }
 
-      // 6. Technology Visual & HUD Board (Parallax 3D & Non-colliding Centering)
+      // 6. Technology Visual & HUD Board (Parallax 3D & Viewport Centering)
       if (hudCard && visualLayer) {
         visualLayer.style.opacity = '1';
-        // HUD remains strictly in its right-hand zone while revealed text is visible
-        const tShift = clamp((p - 0.68) / 0.16, 0, 1);
-        const shiftX = -tShift * 25; // pulls toward center only after revealed layer has cleared (p > 0.68)
-        const shiftY = window.innerHeight < 820 ? -tShift * 16 : -tShift * 30;
-        const scale = window.innerHeight < 820 ? 1 : 1 + tShift * 0.03;
+        // Smoothly move toward horizontal center + 7vh below vertical midpoint (p: 0.62 -> 0.78),
+        // then remain visually stable at center (p: 0.78 -> 1.0)
+        const tShift = clamp((p - 0.62) / 0.16, 0, 1);
+        const easeShift = tShift * tShift * (3 - 2 * tShift);
+        const layerRect = visualLayer.getBoundingClientRect();
+        const layerCenterX = layerRect.left + layerRect.width / 2;
+        const layerCenterY = layerRect.top + layerRect.height / 2;
+        const centerDeltaX = (window.innerWidth / 2) - layerCenterX;
+        const targetCenterY = (window.innerHeight / 2) + (window.innerHeight * 0.09);
+        const centerDeltaY = targetCenterY - layerCenterY;
+        const shiftX = easeShift * centerDeltaX;
+        const shiftY = easeShift * centerDeltaY;
+        const maxScale = window.innerHeight < 820 ? 1.16 : 1.22;
+        const scale = 1 + easeShift * (maxScale - 1);
         const tRotate = clamp(p / 0.38, 0, 1);
         const rotateY = -8 * (1 - tRotate);
-        hudCard.style.transform = `translateX(${shiftX}%) translateY(${shiftY}px) scale(${scale}) rotateY(${rotateY}deg)`;
+        hudCard.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0) scale(${scale}) rotateY(${rotateY}deg)`;
+        hudCard.classList.toggle('is-centered', easeShift > 0.5);
 
         // Parallax 3D KPI Unbundling on 4 boxes happens smoothly during Phase 2
         if (kpiBoxes.length >= 4) {
@@ -1177,3 +1187,84 @@ function initToolsFilter() {
     });
   });
 }
+
+// ============================================================
+// CREATIVE REDESIGN ROUND 3: BUSINESS IMPACT & CAPABILITIES
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. BUSINESS IMPACT — Interactive Impact Experience
+  const impactItems = document.querySelectorAll('.impact-node-pill[data-index]');
+  const impactRevealPanes = document.querySelectorAll('.impact-reveal-pane[data-reveal-pane]');
+  const vizItems = document.querySelectorAll('#benefitsVizContainer .benefits-viz-item[data-viz]');
+  const vizKicker = document.getElementById('vizKicker');
+  const vizHeading = document.getElementById('vizHeading');
+  const vizHeadings = [
+    'Brand Visibility & Reach Funnel',
+    'Audience Engagement & Retention Curve',
+    'ROAS & Capital Efficiency Model',
+    'Precision ICP & Intent Targeting',
+    'Data-Driven Attribution Telemetry',
+    'Conversion Rate Architecture Lift'
+  ];
+
+  if (impactItems.length > 0 && vizItems.length > 0) {
+    impactItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const idx = parseInt(item.getAttribute('data-index') || '0', 10);
+
+        impactItems.forEach((el, i) => {
+          const isActive = i === idx;
+          el.classList.toggle('active', isActive);
+          el.setAttribute('aria-selected', String(isActive));
+        });
+
+        impactRevealPanes.forEach((pane, i) => {
+          const isActive = i === idx;
+          pane.classList.toggle('active', isActive);
+          if (isActive) {
+            pane.removeAttribute('hidden');
+          } else {
+            pane.setAttribute('hidden', '');
+          }
+        });
+
+        vizItems.forEach((v, i) => {
+          v.classList.toggle('active', i === idx);
+        });
+
+        if (vizKicker) vizKicker.textContent = `PERFORMANCE MODEL ${String(idx + 1).padStart(2, '0')}`;
+        if (vizHeading && vizHeadings[idx]) vizHeading.textContent = vizHeadings[idx];
+      });
+    });
+  }
+
+  // 2. FEATURED CAPABILITIES — Interactive Typographic Index
+  const typoItems = document.querySelectorAll('.cap-typo-item[data-cap-target]');
+  const typoPanes = document.querySelectorAll('.cap-typo-pane');
+  if (typoItems.length > 0 && typoPanes.length > 0) {
+    const activateTypo = (btn) => {
+      const targetId = btn.getAttribute('data-cap-target');
+      typoItems.forEach((el) => {
+        const isActive = el === btn;
+        el.classList.toggle('is-active', isActive);
+        el.setAttribute('aria-selected', String(isActive));
+      });
+      typoPanes.forEach((pane) => {
+        const isMatch = pane.id === targetId;
+        pane.classList.toggle('is-active', isMatch);
+        if (isMatch) {
+          pane.removeAttribute('hidden');
+        } else {
+          pane.setAttribute('hidden', '');
+        }
+      });
+    };
+
+    typoItems.forEach((btn) => {
+      btn.addEventListener('click', () => activateTypo(btn));
+      btn.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 960) activateTypo(btn);
+      });
+    });
+  }
+});

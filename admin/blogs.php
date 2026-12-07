@@ -274,16 +274,87 @@ require_once __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
   <?php else: ?>
-    <div class="admin-table-wrapper" style="border: none; margin: 0; background: transparent;">
-      <table class="admin-table" style="width: 100%; border-collapse: collapse;">
+    <style>
+      .adm-blogs-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .adm-blogs-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+      .adm-blogs-table th {
+        padding: 0.85rem 1rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--adm-text-dim);
+        text-align: left;
+        border-bottom: 1px solid var(--adm-border);
+        white-space: nowrap;
+      }
+      .adm-blogs-table td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        vertical-align: middle;
+      }
+      .adm-blogs-table tbody tr { transition: background-color 0.15s ease; }
+      .adm-blogs-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+      .adm-blog-article-cell { display: flex; gap: 0.85rem; align-items: flex-start; min-width: 320px; }
+      .adm-blog-thumb {
+        width: 56px; height: 40px; border-radius: 6px; overflow: hidden;
+        background: #07172C; border: 1px solid var(--adm-border);
+        flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      }
+      .adm-blog-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .adm-blog-thumb-fallback {
+        width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+        background: rgba(6, 181, 249, 0.08); color: var(--adm-teal);
+        font-family: var(--adm-font-mono); font-size: 0.68rem; font-weight: 700;
+      }
+      .adm-blog-title-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.25rem; }
+      .adm-blog-title-link {
+        color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 0.92rem; line-height: 1.35;
+      }
+      .adm-blog-title-link:hover { color: var(--adm-teal); }
+      .adm-blog-meta-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; font-size: 0.72rem; }
+      .adm-blog-slug-pill {
+        font-family: var(--adm-font-mono); font-size: 0.7rem; color: #94A3B8; text-decoration: none;
+        background: rgba(255,255,255,0.04); padding: 0.1rem 0.4rem; border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.06); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .adm-blog-md-pill {
+        font-family: var(--adm-font-mono); font-size: 0.68rem; color: var(--adm-teal); text-decoration: none;
+        background: rgba(6, 181, 249, 0.08); padding: 0.1rem 0.4rem; border-radius: 4px;
+        border: 1px solid rgba(6, 181, 249, 0.2);
+      }
+      .adm-blog-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.35rem; }
+      .adm-blog-tag {
+        font-family: var(--adm-font-mono); font-size: 0.66rem; color: #38BDF8;
+        background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
+        border-radius: 3px; padding: 0.08rem 0.38rem; white-space: nowrap;
+      }
+      .adm-blog-actions { display: inline-flex; gap: 0.4rem; align-items: center; justify-content: flex-end; flex-wrap: nowrap; }
+
+      @media (max-width: 768px) {
+        .adm-blogs-table thead { display: none; }
+        .adm-blogs-table, .adm-blogs-table tbody, .adm-blogs-table tr, .adm-blogs-table td {
+          display: block; width: 100%;
+        }
+        .adm-blogs-table tbody tr {
+          padding: 1rem; border-bottom: 1px solid var(--adm-border);
+        }
+        .adm-blogs-table td {
+          padding: 0.35rem 0; border: none; text-align: left !important;
+        }
+        .adm-blog-article-cell { min-width: 0; }
+        .adm-blog-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; margin-top: 0.5rem; }
+      }
+    </style>
+    <div class="admin-table-wrapper adm-blogs-table-wrap" style="border: none; margin: 0; background: transparent;">
+      <table class="admin-table adm-blogs-table">
         <thead>
-          <tr style="border-bottom: 1px solid var(--adm-border);">
-            <th style="width: 40%; padding: 1rem 1.25rem;">ARTICLE &amp; SLUG</th>
-            <th style="width: 18%; padding: 1rem 1rem;">CATEGORY</th>
-            <th style="width: 16%; padding: 1rem 1rem;">AUTHOR &amp; METADATA</th>
-            <th style="width: 9%; padding: 1rem 0.75rem; text-align: center;">STATUS</th>
-            <th style="width: 9%; padding: 1rem 0.75rem; text-align: center;">PUBLISHED</th>
-            <th style="width: 8%; padding: 1rem 1.25rem; text-align: right;">ACTIONS</th>
+          <tr>
+            <th>ARTICLE &amp; SLUG</th>
+            <th>CATEGORY</th>
+            <th>AUTHOR &amp; METADATA</th>
+            <th style="text-align: center;">STATUS</th>
+            <th style="text-align: center;">PUBLISHED</th>
+            <th style="text-align: right;">ACTIONS</th>
           </tr>
         </thead>
         <tbody>
@@ -294,53 +365,46 @@ require_once __DIR__ . '/includes/header.php';
               $authorName = $b['author'] ?: ($b['author_name'] ?: 'Editorial Team');
               $authorInitials = strtoupper(substr($authorName, 0, 2));
             ?>
-            <tr style="transition: background-color 0.15s ease;">
+            <tr>
               <!-- Title & Article Column -->
-              <td style="padding: 1rem 1.25rem;">
-                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <td>
+                <div class="adm-blog-article-cell">
                   <!-- Thumbnail Image with Fallback -->
-                  <div style="width: 68px; height: 48px; border-radius: 6px; overflow: hidden; background: #07172C; border: 1px solid var(--adm-border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative;">
+                  <div class="adm-blog-thumb">
                     <?php if ($hasImage): ?>
-                      <img src="<?= getAssetUrl($b['featured_image']) ?>" alt="<?= e($b['cover_image_alt'] ?: $b['title']) ?>" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                      <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: rgba(6, 181, 249, 0.08); color: var(--adm-teal); font-family: var(--adm-font-mono); font-size: 0.72rem; font-weight: 700;">
-                        DOC
-                      </div>
+                      <img src="<?= getAssetUrl($b['featured_image']) ?>" alt="<?= e($b['cover_image_alt'] ?: $b['title']) ?>" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                      <div class="adm-blog-thumb-fallback" style="display: none;">DOC</div>
                     <?php else: ?>
-                      <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(6, 181, 249, 0.08); color: var(--adm-teal); font-family: var(--adm-font-mono); font-size: 0.72rem; font-weight: 700;">
-                        DOC
-                      </div>
+                      <div class="adm-blog-thumb-fallback">DOC</div>
                     <?php endif; ?>
                   </div>
 
                   <!-- Title, Badges, and Clean URL -->
                   <div style="min-width: 0; flex: 1;">
-                    <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
-                      <a href="blog-edit.php?id=<?= $b['id'] ?>" style="color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 0.94rem; line-height: 1.4;" onmouseover="this.style.color='var(--adm-teal)'" onmouseout="this.style.color='#FFFFFF'">
+                    <div class="adm-blog-title-row">
+                      <a href="blog-edit.php?id=<?= $b['id'] ?>" class="adm-blog-title-link">
                         <?= e($b['title']) ?>
                       </a>
                       <?php if (!empty($b['is_featured'])): ?>
-                        <span style="font-size: 0.65rem; padding: 0.15rem 0.45rem; background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 4px; font-weight: 700; font-family: var(--adm-font-mono);">
+                        <span style="font-size: 0.64rem; padding: 0.12rem 0.4rem; background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 4px; font-weight: 700; font-family: var(--adm-font-mono); white-space: nowrap;">
                           ★ FEATURED
                         </span>
                       <?php endif; ?>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.76rem;">
-                      <a href="<?= $cleanUrl ?>" target="_blank" style="font-family: var(--adm-font-mono); font-size: 0.72rem; color: #94A3B8; text-decoration: none; background: rgba(255,255,255,0.04); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.06);">
+                    <div class="adm-blog-meta-row">
+                      <a href="<?= $cleanUrl ?>" target="_blank" class="adm-blog-slug-pill" title="/blog/<?= e($b['slug']) ?>">
                         /blog/<?= e($b['slug']) ?> ↗
                       </a>
-                      <span style="color: var(--adm-text-dim);">&bull;</span>
-                      <a href="../blog/<?= e($b['slug']) ?>.md" target="_blank" style="font-family: var(--adm-font-mono); font-size: 0.7rem; color: var(--adm-teal); text-decoration: none; background: rgba(6, 181, 249, 0.08); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(6, 181, 249, 0.2);">
+                      <a href="../blog/<?= e($b['slug']) ?>.md" target="_blank" class="adm-blog-md-pill">
                         .md ↗
                       </a>
                     </div>
                     <?php if (!empty($b['tags'])): 
                       $bTags = array_slice(array_filter(array_map('trim', explode(',', (string)$b['tags']))), 0, 4);
                     ?>
-                      <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.45rem;">
+                      <div class="adm-blog-tags">
                         <?php foreach ($bTags as $bt): ?>
-                          <span style="font-family: var(--adm-font-mono); font-size: 0.68rem; color: #38BDF8; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 3px; padding: 0.1rem 0.4rem;">
-                            #<?= e($bt) ?>
-                          </span>
+                          <span class="adm-blog-tag">#<?= e($bt) ?></span>
                         <?php endforeach; ?>
                       </div>
                     <?php endif; ?>
@@ -393,8 +457,8 @@ require_once __DIR__ . '/includes/header.php';
               </td>
 
               <!-- Actions Column -->
-              <td style="padding: 1rem 1.25rem; text-align: right; white-space: nowrap;">
-                <div style="display: inline-flex; gap: 0.45rem; align-items: center; justify-content: flex-end;">
+              <td style="text-align: right; white-space: nowrap;">
+                <div class="adm-blog-actions">
                   <?php if (!$viewTrash): ?>
                     <!-- Live Article Link -->
                     <a href="<?= $cleanUrl ?>" target="_blank" rel="noopener" class="btn-adm btn-adm-secondary btn-adm-sm" style="padding: 0.35rem 0.6rem; font-size: 0.78rem;" title="Preview published article on live website">
