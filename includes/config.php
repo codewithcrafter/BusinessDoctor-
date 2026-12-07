@@ -142,11 +142,11 @@ if (!$driver) {
     $driver = $defaultDriver;
 }
 define('DB_DRIVER', strtolower(trim((string)$driver)));
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_HOST', getenv('DB_HOST') ?: 'srv1328.hstgr.io');
 define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'businessdoctor');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', (getenv('DB_PASS') !== false && getenv('DB_PASS') !== null) ? getenv('DB_PASS') : '');
+define('DB_NAME', getenv('DB_NAME') ?: 'u555726154_businesdoctor');
+define('DB_USER', getenv('DB_USER') ?: 'u555726154_busines');
+define('DB_PASS', (getenv('DB_PASS') !== false && getenv('DB_PASS') !== null) ? getenv('DB_PASS') : 'Businesdoctor@2026#');
 define('DB_CHARSET', 'utf8mb4');
 
 $sqliteEnv = getenv('DB_SQLITE_PATH');
